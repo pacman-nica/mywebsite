@@ -17,13 +17,16 @@ const write=(name,value)=>{fs.mkdirSync(path.dirname('docs/'+name),{recursive:tr
 const items=fs.readdirSync('content').filter(n=>/^[a-z0-9-]+\.json$/.test(n)).map(n=>({...JSON.parse(fs.readFileSync('content/'+n)),id:n.slice(0,-5)})).filter(p=>p.published===true).sort((a,b)=>(Number(b.type==='projects'&&!!b.featured)-Number(a.type==='projects'&&!!a.featured))||String(b.date||'').localeCompare(a.date||''))
 fs.rmSync('docs',{recursive:true,force:true})
 // Only ship shared files and media used by published entries.
-const files=new Set(['carbon.js','pablo.webp','favicon.png','san-francisco.webp','site.js','members.js','style.css',
+const files=new Set(['session.js','carbon.js','carbon-original.js','carbon-license.txt','pablo.webp','favicon.png','san-francisco.webp','site.js','members.js','style.css',
  'manrope.woff2','caveat.woff2','manrope-license.txt','caveat-license.txt','chess.js-license.txt',
  ...items.flatMap(p=>p.images||[])])
 for(const name of files){
  if(!/^[\w.-]+$/.test(name)||name.startsWith('.'))throw Error('Ungültiger Dateiname')
  write('assets/'+name,fs.readFileSync('assets/'+name))
 }
+const original=fs.readFileSync('assets/carbon-original.js','utf8')
+const styleHash=createHash('sha256').update(original.match(/<style>(.*?)<\/style>/)[1]).digest('base64')
+write('assets/carbon.js',fs.readFileSync('assets/carbon.js','utf8').replace('/* ORIGINAL_BADGE */',()=>original))
 const symbols=fs.readFileSync('assets/icons.svg','utf8').replace('<svg ','<svg style="display:none" ')
 const release=JSON.parse(fs.readFileSync('version.json'))
 const hash=createHash('sha256').update(JSON.stringify([config,items,notices]))
@@ -45,6 +48,20 @@ fs.writeFileSync('version.json',JSON.stringify(release,null,2)+'\n')
 console.log(version)
 write('sitemap.xml',`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u=>`<url><loc>${u}</loc></url>`).join('')}</urlset>`)
 
+function articleBlocks(body,count){
+ const blocks=[],used=new Set()
+ const parts=body.split(/\[\[Bild (\d+)\]\]/g)
+ parts.forEach((s,i)=>{
+  if(i%2){
+   const image=Number(s)-1
+   if(image>=0&&image<count&&!used.has(image)){used.add(image);blocks.push({image})}
+  }else for(const text of s.split(/\r?\n\s*\r?\n/))if(text.trim())blocks.push({text:text.trim()})
+ })
+ if(!used.size&&count){blocks.unshift({image:0});used.add(0)}
+ for(let image=0;image<count;image++)if(!used.has(image))blocks.push({image})
+ return blocks
+}
+
 function build(lang,i){
  const t=(...a)=>a[i]||a[0],local=a=>Array.isArray(a)?t(...a):a||'', l=a=>esc(local(a))
  const labels={home:t('Start','Home','Inicio'),projects:t('Projekte','Projects','Proyectos'),about:t('Über mich','About me','Sobre mí'),contact:t('Kontakt','Contact','Contacto'),posts:t('Gedanken','Thoughts','Reflexiones'),ideas:t('Inspirationen','Inspiration','Inspiración'),game:t('Schach mit Pablo','Chess with Pablo','Ajedrez con Pablo')}
@@ -56,9 +73,9 @@ function build(lang,i){
  write(address(lang,'profil')+'index.html',`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src https://api.websitecarbon.com https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'sha256-${styleHash}'; img-src 'self' blob: data:; connect-src https://api.websitecarbon.com https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>${account} · Pablo Cuadra</title><link rel="stylesheet" href="${prefix}assets/style.css?${version}">
-<script defer src="${prefix}assets/members.js?${version}"></script><script defer src="${prefix}assets/carbon.js?${version}"></script></head>
+<script defer src="${prefix}assets/session.js?${version}" data-endpoint="${members}"></script><script defer src="${prefix}assets/members.js?${version}"></script><script defer src="${prefix}assets/carbon.js?${version}"></script></head>
 <body class="members"><main class="wrap"><a class="brand" href="../"><img src="${prefix}assets/pablo.webp" alt="">Pablo Cuadra</a>
 <div role="status" id="notice"></div><div id="panel" data-titles="${esc(JSON.stringify(Object.fromEntries(items.map(p=>[p.id,p.title[0]]))))}" data-tags="${esc(JSON.stringify([...new Set(items.flatMap(p=>p.tags||[]))]))}" data-endpoint="${members}"></div>
 <aside><a href="../datenschutz/" rel="noopener" target="_blank">${privacy.title} ↗</a> · ${version}</aside>${badge}</main></body></html>`)
@@ -67,9 +84,24 @@ function build(lang,i){
  descriptions.privacy=privacy.intro
  const search=t('Suche','Search','Buscar'),all=t('Alle','All','Todo')
  const index=[]
+ write(address(lang,'home')+'project-state.json',JSON.stringify(Object.fromEntries(items.filter(p=>p.type==='projects').map(p=>[p.id,{status:local(p.status),date:p.date||''}]))))
  const group=k=>items.filter(p=>p.type===k)
  const hasPage=p=>p.type!=='interests'||!!(p.description?.some(Boolean)||p.body?.some(Boolean)||p.images?.length||p.url)
- const route=p=>folders[p.type]+'/'+p.id
+ const route=p=>folders[p.type]+'/'+(p.slug||p.id)
+ const occupied=new Set()
+ function claim(type,slug){
+  if(!['projects','posts','ideas','interests'].includes(type)||!/^[a-z0-9][a-z0-9-]{0,79}$/.test(slug))throw Error('Ungültiger Pfad')
+  const path=folders[type]+'/'+slug
+  if(occupied.has(path))throw Error('Doppelte URL '+path)
+  occupied.add(path)
+  return path
+ }
+ for(const p of items)claim(p.type,p.slug||p.id)
+ for(const p of items)for(const r of p.redirects||[]){
+  const from=claim(r.type,r.slug)
+  const to=config.url+address(lang,route(p))
+  write(address(lang,from)+'index.html','<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="'+esc(to)+'"><meta http-equiv="refresh" content="0;url='+esc(to)+'"><title>'+l(p.title)+'</title><a href="'+esc(to)+'">'+l(p.title)+'</a></html>')
+ }
  for(const k of [...Object.keys(labels).filter(k=>k!=='game'||config.chess),...items.filter(hasPage).map(route)])page(k)
  write(address(lang,'home')+'index.js','window.catalog='+JSON.stringify(index))
 function page(key){
@@ -80,21 +112,20 @@ function page(key){
  const title=item?l(item.title):labels[key],desc=item?l(item.description):descriptions[key]
  const icon=id=>`<svg aria-hidden="true" class="i ${id}"><use href="#icon-${id}"/></svg>`,arrow=icon('arrow')
  const link=(k,name=labels[k],cls='')=>`<a class="${cls}" href="${href(k)}">${name}${arrow}</a>`
- const art=(p,j=0,detail=false)=>{
+ const art=(p,j)=>{
   if(!p.images?.[j])return ''
   const caption=l(p.captions?.[j]||p.alt)
   const img='<img loading="lazy" src="'+a+esc(p.images[j])+'" alt="'+caption+'">'
-  return detail?'<div class="project-photo">'+img+(caption?'<div class="image-note">'+caption+'</div>':'')+'</div>':img
+  return '<div class="project-photo">'+img+(caption?'<div class="image-note">'+caption+'</div>':'')+'</div>'
  }
  const tags=p=>`<div class="tags">${p.tags.map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>`
  const info=p=>{
   const label=local(p.status)?'<b class="dot"></b> '+l(p.status):''
   const date=p.date?'<time datetime="'+esc(p.date)+'">'+esc(p.date.split('-').reverse().join('.'))+'</time>':''
-  return '<small>'+[label,date].filter(Boolean).join(' · ')+'</small>'
+  return '<small'+(p.type==='projects'?' data-project="'+p.id+'"':'')+'>'+[label,date].filter(Boolean).join(' · ')+'</small>'
  }
  const card=p=>{
-  const image=p.type==='projects'?'':art(p)
-  return `<a class="card ${image?'illustrated':p.type==='projects'?'project-card':''}" href="${href(route(p))}" data-tags="${esc(JSON.stringify(p.tags))}">${image}<div>${info(p)}<h3>${l(p.title)} ${arrow}</h3><p>${l(p.description)}</p>${tags(p)}</div></a>`
+  return `<a class="card ${p.type==='projects'?'project-card':''}" href="${href(route(p))}" data-tags="${esc(JSON.stringify(p.tags))}"><div>${info(p)}<h3>${l(p.title)} ${arrow}</h3><p>${l(p.description)}</p>${tags(p)}</div></a>`
  }
  const heading=k=>`<div class="heading"><h2><i></i>${labels[k]}</h2>${link(k,t('Alle Projekte','All projects','Todos los proyectos'))}</div>`
  const pawn='<svg class="pawn-icon" viewBox="0 0 100 100" aria-hidden="true"><use class="pawn" href="#shape-p" transform="translate(-10 -20) scale(1.2)"/><use class="queen" href="#shape-q"/></svg>'
@@ -110,7 +141,7 @@ function page(key){
  <svg class="sketch" viewBox="0 0 110 75" aria-hidden="true"><path d="M5 10c6 58 67 43 49 21S12 83 104 48m-20-4 20 4-11 17"/></svg><div class="spark">✳</div></div></section>
  <section>${heading('projects')}${group('projects').filter(p=>p.featured).map(card).join('')}</section>
  <div class="columns">${['posts','ideas'].map(k=>`<section><h2>${labels[k]}</h2>${collection(k)}${link(k)}</section>`).join('')}</div><section>${hobbies}</section>`
- else if(item)body=`<article>${section==='interests'?link('about',labels.about,'back'):link(section,labels[section],'back')}${info(item)}<h1>${title}</h1>${tags(item)}<p class="lead">${desc}</p>${art(item,0,true)}${l(item.body).split(/\n\n+/).map(s=>`<p>${s.replaceAll('\n','<br>')}</p>`).join('')}${item.images?.slice(1).map((_,j)=>art(item,j+1,true)).join('')||''}${/^https:\/\//.test(item.url)?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(item.url)}">${esc(new URL(item.url).hostname)} ↗</a>`:''}<div id="community" data-id="${item.id}"></div></article>`
+ else if(item)body=`<article>${section==='interests'?link('about',labels.about,'back'):link(section,labels[section],'back')}${info(item)}<h1>${title}</h1>${tags(item)}<p class="lead">${desc}</p>${articleBlocks(local(item.body),item.images?.length||0).map(block=>block.text?'<p>'+esc(block.text).replaceAll('\n','<br>')+'</p>':art(item,block.image)).join('')}${/^https:\/\//.test(item.url)?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(item.url)}">${esc(new URL(item.url).hostname)} ↗</a>`:''}<div id="community" data-id="${item.id}"></div></article>`
  else if(['projects','posts','ideas'].includes(key)){
  const list=group(key)
  body=`<section class="page"><h1>${title}</h1>${!list.length||key==='projects'?`<p>${desc}</p>`:''}
@@ -175,7 +206,7 @@ function page(key){
 <title>${title} · Pablo Cuadra</title><meta name="description" content="${desc}">
 <link rel="canonical" href="${url}"><meta property="og:url" content="${url}"><meta property="og:title" content="${title} · Pablo Cuadra"><meta property="og:description" content="${desc}"><meta property="og:image" content="${config.url}assets/${esc(pic)}">
 <link rel="icon" href="${a}favicon.png"><link rel="stylesheet" href="${a}style.css?${version}">
-<script src="${a}site.js?${version}" defer></script><script defer src="${root}assets/carbon.js?${version}"></script></head>
+<script defer src="${a}session.js?${version}" data-endpoint="${members}"></script><script src="${a}site.js?${version}" defer></script><script defer src="${root}assets/carbon.js?${version}"></script></head>
 <body data-root="${root}" data-home="${href('home')}"><a class="skip" href="#main">${t('Zum Inhalt','Skip to content','Ir al contenido')}</a>
 ${symbols}<header><div class="wrap"><a class="brand" href="${href('home')}"><img src="${a}pablo.webp" alt="">Pablo Cuadra</a>
 <nav id="nav">${['home','projects','posts','ideas','about','contact'].map(k=>`<a href="${href(k)}"${section===k?' aria-current="page"':''}>${labels[k]}</a>`).join('')}</nav>

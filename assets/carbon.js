@@ -1,32 +1,37 @@
-// All pages use the same homepage measurement, never a private URL or a login fragment.
+// Homepage report https://www.websitecarbon.com/website/pablocuadra-net/ dated 2026-12-16.
+// Original Website Carbon Badges 1.1.3, Wholegrain Digital, GPL-3.0-or-later.
+// Source https://unpkg.com/website-carbon-badges@1.1.3/b.min.js · see carbon-license.txt.
+// The build inserts the unmodified renderer with a scoped URL and validated cache.
 ;(async()=>{
- const box=document.getElementById('wcb')
+ const box=document.querySelector('#wcb')
  if(!box)return
- const de=document.documentElement.lang==='de'
- const target=encodeURIComponent('https://pablocuadra.net/')
- const key='wcb_'+target
- box.innerHTML='<div id="wcb_p"><a id="wcb_g" href="https://www.websitecarbon.com/website/pablocuadra-net/" target="_blank" rel="noopener noreferrer"></a><a id="wcb_a" href="https://www.websitecarbon.com/website/pablocuadra-net/" target="_blank" rel="noopener noreferrer">Website Carbon</a></div><span id="wcb_2"></span>'
- const value=box.querySelector('#wcb_g'),note=box.querySelector('#wcb_2')
- const valid=r=>r&&Number.isFinite(+r.c)&&+r.c>=0&&r.c!=null&&r.c!==''&&Number.isFinite(+r.p)&&+r.p>=0&&+r.p<=100
- function show(r){
-  value.textContent=r.c+' g CO₂ / '+(de?'Aufruf':'view')
-  note.textContent=de?'Startseite · sauberer als '+r.p+' %':'Homepage · cleaner than '+r.p+'%'
+ const url='https://pablocuadra.net/'
+ const target=encodeURIComponent(url),key='wcb_'+target
+ const fallback={c:0.02,p:96}
+ function number(x){return (typeof x==='number'||typeof x==='string'&&x.trim()!=='')&&Number.isFinite(+x)&&+x>=0}
+ const valid=r=>r&&number(r.c)&&number(r.p)&&+r.p<=100
+ function show(r,isReport){
+  const cached=JSON.stringify({c:Number(r.c),p:Number(r.p),t:Date.now()})
+  box.replaceChildren()
+  box.classList.toggle('wcb-d',document.documentElement.classList.contains('dark'))
+  ;(function(window,localStorage){
+   /* ORIGINAL_BADGE */
+  })({location:{href:url},fetch:true},{getItem:()=>cached})
+  box.querySelector('#wcb_a').href='https://www.websitecarbon.com/website/pablocuadra-net/'
+  box.title=(document.documentElement.lang==='de'?'Schätzung für die Startseite':'Homepage estimate')+(isReport?' · 16.12.2026':'')
  }
- value.textContent=de?'Messbericht ↗':'Report ↗'
- note.textContent=de?'Startseite':'Homepage'
- if(!['pablocuadra.net','www.pablocuadra.net','pacman-nica.github.io'].includes(location.hostname))return
  let cached
  try{cached=JSON.parse(localStorage.getItem(key))}catch{}
- if(valid(cached)){
-  show(cached)
-  if(Date.now()-cached.t<86400000)return
- }
+ const ok=valid(cached)
+ show(ok?cached:fallback,!ok)
+ if(ok&&Date.now()-cached.t<86400000)return
+ if(!['pablocuadra.net','www.pablocuadra.net','pacman-nica.github.io'].includes(location.hostname))return
  try{
   const res=await fetch('https://api.websitecarbon.com/b?url='+target,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7000)})
-  if(!res.ok)throw Error()
-  const data=await res.json()
-  if(!valid(data))throw Error()
-  show(data)
-  try{localStorage.setItem(key,JSON.stringify({c:data.c,p:data.p,t:Date.now()}))}catch{}
- }catch{if(valid(cached))note.textContent=de?'Startseite · letzter Messwert':'Homepage · last result'}
+  if(!res.ok)return
+  const r=await res.json()
+  if(!valid(r))return
+  show(r,false)
+  localStorage.setItem(key,JSON.stringify({c:+r.c,p:+r.p,t:Date.now()}))
+ }catch{/* retain the verified report or the last successful measurement */}
 })()

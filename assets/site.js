@@ -131,3 +131,35 @@ $('#find').onclick=()=>{
 if(location.protocol==='file:'){
  document.querySelectorAll('a[href$="/"]').forEach(el=>{if(el.protocol==='file:')el.href+='index.html'})
 }
+
+// Revalidate only project metadata, including pages restored by the back button.
+const metadata=document.querySelectorAll('small[data-project]')
+if(metadata.length&&location.protocol!=='file:'){
+ let pending=false
+ async function syncProjects(){
+  if(pending||document.hidden)return
+  pending=true
+  try{
+   const response=await fetch(home+'project-state.json?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)})
+   if(!response.ok)return
+   const state=await response.json()
+   for(const node of metadata){
+    const value=state[node.dataset.project]
+    if(!value||typeof value.status!=='string'||typeof value.date!=='string')continue
+    node.replaceChildren()
+    if(value.status){
+     const dot=document.createElement('b');dot.className='dot'
+     node.append(dot,' '+value.status)
+    }
+    if(value.date){
+     const time=document.createElement('time')
+     time.dateTime=value.date;time.textContent=value.date.split('-').reverse().join('.')
+     node.append(value.status?' · ':'',time)
+    }
+   }
+  }catch{/* keep the statically rendered data offline */}
+  finally{pending=false}
+ }
+ window.addEventListener('pageshow',syncProjects)
+ document.addEventListener('visibilitychange',syncProjects)
+}
