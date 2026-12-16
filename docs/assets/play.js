@@ -3369,7 +3369,7 @@ class Chess {
 
 const $=s=>document.querySelector(s)
 const t=(...a)=>a[['de','en','es'].indexOf(document.documentElement.lang)]
-let game,chosen,moves,remaining,start,timeout,over
+let game,chosen,moves,remaining,start,timeout,over,human,frame
 const points={p:100,b:330,n:320,r:500,q:900,k:0}
 const names={
  q:t('Dame','Queen','Dama'),r:t('Turm','Rook','Torre'),
@@ -3398,7 +3398,7 @@ function choosePromotion(options){
   if(!move)continue
   const choice=document.createElement('button')
   choice.dataset.piece=type
-  choice.innerHTML=figure(type,'w')+names[type]
+  choice.innerHTML=figure(type,human)+names[type]
   choice.onclick=()=>{
    if(!promotion.open||over)return
    promotion.close()
@@ -3410,7 +3410,10 @@ function choosePromotion(options){
 }
 function draw(){
  $('#board').replaceChildren()
- game.board().flat().forEach((piece,i)=>{
+ const squares=game.board().flat()
+ if(human==='b')squares.reverse()
+ squares.forEach((piece,index)=>{
+ const i=human==='b'?63-index:index
  const sq='abcdefgh'[i%8]+(8-Math.floor(i/8))
  const b=document.createElement('button')
  if(piece){
@@ -3423,7 +3426,7 @@ function draw(){
  b.classList.toggle('selected',sq===chosen)
  b.classList.toggle('target',moves.some(m=>m.to===sq))
  b.onclick=()=>{
- if(over||game.turn()!=='w')return
+ if(over||game.turn()!==human)return
  const options=moves.filter(m=>m.to===sq)
  if(options.length){
  if(options.some(m=>m.promotion))choosePromotion(options)
@@ -3498,32 +3501,90 @@ function bestReply(position,budget){
  return {from:square(chosen.from),to:square(chosen.to),promotion:chosen.promotion}
 }
 function bot(){
- if(!over)play(bestReply(game,Math.min(380,remaining.b/12)))
+ if(over||game.turn()===human)return
+ tick()
+ if(!over)play(bestReply(game,Math.min(380,remaining[game.turn()]/12)))
+}
+function renderClock(side,clock){
+ const ms=Math.max(0,Math.ceil(remaining[side]))
+ const urgent=ms<=30000
+ const sec=urgent?Math.floor(ms/1000):Math.ceil(ms/1000)
+ const base=[Math.floor(sec/60),sec%60].map(n=>String(n).padStart(2,'0')).join(':')
+ const value=urgent?base+'.'+String(ms%1000).padStart(3,'0'):base
+ if(clock.textContent!==value)clock.textContent=value
+ clock.classList.toggle('urgent',urgent)
+ clock.classList.toggle('running',!over&&side===game.turn())
 }
 function tick(){
  if(over)return
  const now=performance.now(),side=game.turn()
- if(start){remaining[side]-=now-start;start=now}
- for(const s of ['w','b']){
- const seconds=Math.max(0,Math.ceil(remaining[s]/1000))
- $(s==='w'?'#white':'#black').textContent=[Math.floor(seconds/60),seconds%60].map(v=>String(v).padStart(2,'0')).join(':')
- }
- if(remaining[side]<=0){over=true;promotion.close();$('#state').textContent=t('Zeit abgelaufen','Time up','Tiempo agotado')+' · '+winner()}
+ remaining[side]-=now-start
+ start=now
+ renderClock(human,$('#human-time'))
+ renderClock(human==='w'?'b':'w',$('#computer-time'))
+ if(remaining[side]<=0)finish(side===human?'loss':'win',t('Zeit abgelaufen','Time up','Tiempo agotado'))
 }
-function winner(){return game.turn()==='w'?t('Pablo gewinnt','Pablo wins','Gana Pablo'):t('Du gewinnst','You win','Ganaste')}
+function runClock(){
+ tick()
+ if(!over)frame=requestAnimationFrame(runClock)
+}
+function finish(result,reason){
+ over=true
+ clearTimeout(timeout)
+ cancelAnimationFrame(frame)
+ promotion.close()
+ $('#board').inert=true
+ document.querySelectorAll('.running').forEach(el=>el.classList.remove('running'))
+ const messages={
+  loss:[t('Verloren!','You lost!','¡Perdiste!'),t('Aber nicht schlimm, versuche es einfach nochmal.','No worries, just give it another go.','No pasa nada, inténtalo otra vez.')],
+  win:[t('Gewonnen!','You won!','¡Ganaste!'),t('Als Gastgeber muss ich dich ja bei Laune halten. 😉','A good host keeps the guests happy. 😉','Como buen anfitrión, tengo que mantenerte de buen humor. 😉')],
+  draw:[t('Remis!','Draw!','¡Tablas!'),t('Wir nennen das einfach Diplomatie.','Let’s call it diplomacy.','Lo llamaremos diplomacia.')]
+ }
+ const panel=$('#outcome')
+ panel.dataset.result=result
+ panel.querySelector('h2').textContent=messages[result][0]
+ panel.querySelector('p').textContent=messages[result][1]
+ panel.hidden=false
+ $('#restart').hidden=true
+ $('#state').textContent=reason
+ $('#again').focus({preventScroll:true})
+}
 function play(m){
  tick();if(over)return
- game.move(m);start=performance.now();chosen=null;moves=[];over=game.isGameOver()
- $('#state').textContent=over?(game.isCheckmate()?winner():t('Remis','Draw','Tablas')):game.turn()==='w'?t('Du bist am Zug','Your move','Tu turno'):'Pablo …'
+ game.move(m)
+ chosen=null;moves=[]
  draw()
+ if(game.isCheckmate())return finish(game.turn()===human?'loss':'win',t('Schachmatt','Checkmate','Jaque mate'))
+ if(game.isDraw())return finish('draw',t('Unentschieden','Draw','Empate'))
+ $('#state').textContent=game.turn()===human?t('Du bist am Zug','Your move','Tu turno'):'Pablo …'
 }
 function reset(){
  promotion.close()
- clearTimeout(timeout);over=false;game=new Chess();remaining={w:300000,b:300000};start=0;chosen=null;moves=[]
- $('#state').textContent=t('Du spielst Weiß','You play White','Juegas con blancas')
- tick();draw()
+ clearTimeout(timeout);cancelAnimationFrame(frame)
+ over=true;human=null;game=new Chess();remaining={w:300000,b:300000};chosen=null;moves=[]
+ $('#outcome').hidden=true
+ $('#choose').hidden=false
+ $('#board').inert=true
+ $('#restart').hidden=true
+ $('#state').textContent=''
+ renderClock('b',$('#computer-time'))
+ renderClock('w',$('#human-time'))
+ draw()
 }
-$('#restart').onclick=reset
-reset();setInterval(tick,200)
+document.querySelectorAll('[data-side]').forEach(button=>button.onclick=()=>{
+ human=button.dataset.side
+ $('#choose').hidden=true
+ $('#board').inert=false
+ $('#restart').hidden=false
+ over=false
+ draw()
+ start=performance.now()
+ runClock()
+ const first=game.turn()===human
+ $('#state').textContent=first?t('Du bist am Zug','Your move','Tu turno'):'Pablo …'
+ if(!first)timeout=setTimeout(bot,450)
+})
+$('#restart').onclick=$('#again').onclick=()=>{reset();$('[data-side]').focus({preventScroll:true})}
+reset()
 
 })()

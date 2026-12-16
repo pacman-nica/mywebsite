@@ -77,11 +77,17 @@ h3 .arrow{transform:rotate(-45deg);width:26px;height:26px}
 .tag-picker{display:block}
 #more{padding:10px 14px;border:1px solid var(--line);border-radius:5px;line-height:20px}
 .tag-picker[open] #more{border-color:var(--ink)}
-.tag-picker[open] svg{transform:rotate(180deg)}
-#extra{position:absolute;top:calc(100% + 6px);left:0;z-index:2;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px #241a0a18;border-radius:8px;display:flex;flex-wrap:wrap;gap:8px;padding:12px;width:100%;max-height:42vh;overflow:auto}
+.tag-picker[open] summary svg{transform:rotate(180deg)}
+#extra{position:absolute;top:calc(100% + 6px);left:0;z-index:2;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px #241a0a18;border-radius:8px;padding:14px;width:min(100%,560px)}
+.filter-actions,.tag-list,#selected-tags{display:flex;flex-wrap:wrap;gap:8px}
+.filter-actions{justify-content:space-between;align-items:center;margin-bottom:12px}
+.filters #apply-tags{background:var(--orange);color:#251c15;border:1px solid #34261e}
+.filters #clear-tags{padding-inline:6px;border-color:transparent;background:transparent}
+.tag-list{max-height:40vh;overflow:auto;padding:4px}
 #extra button{max-width:100%;overflow-wrap:anywhere}
-#matches:empty{display:none}
+#selected-tags:empty,#matches:empty{display:none}
 #matches{font:14px/1.5 monospace}
+#selected-tags button{color:var(--bg);background:var(--ink);padding:7px 10px}
 #contact label{display:block;font-weight:700;margin:18px 0}
 #contact input,#contact textarea{font-weight:500;background:var(--card)}
 #contact button:disabled{opacity:.6;cursor:not-allowed;transform:none}
@@ -97,9 +103,10 @@ footer{justify-content:space-between;flex-wrap:wrap;gap:15px;color:var(--soft);f
 .signature{display:flex;align-items:center;gap:14px}
 .maker{width:44px;height:44px;justify-content:center}
 .maker svg{width:29px;height:29px}
-.carbon{gap:7px;max-width:100%}
-.carbon strong{background:#e2ebd5;color:#324d27;padding:2px 7px;border-radius:4px;white-space:nowrap}
-.dark .carbon strong{color:#d7eac3;background:#37452c}
+#wcb.carbonbadge{min-height:60px;max-width:100%;font-size:clamp(12px,3.8vw,15px)!important}
+#wcb #wcb_a{gap:0}
+#wcb #wcb_a:hover{text-decoration:underline}
+.dark #wcb.wcb-d #wcb_a{color:#0e11a8}
 .project-card p{max-width:76ch}
 .project-card>div{padding:clamp(20px,2.4vw,32px)}
 .privacy h2{font-size:clamp(23px,3vw,30px)}
@@ -135,7 +142,24 @@ input,textarea,select{display:block;width:100%;padding:12px;margin:10px 0;border
 :is(.chess-link:is(:hover,:focus-visible),.game h1:hover) .pawn{opacity:0;translate:0 -12%}
 :is(.chess-link:is(:hover,:focus-visible),.game h1:hover) .queen{opacity:1;translate:0 0}
 .game p{margin:8px 0 14px;font-size:15px}
-#board{display:grid;grid-template-columns:repeat(8,1fr);margin:10px 0;border:4px solid #252220;background:#252220}
+.arena{position:relative;margin:8px 0}
+.player,.game-controls{display:flex;justify-content:space-between;align-items:center;font-weight:800;gap:6px;flex-wrap:wrap}
+.player time{font:700 clamp(23px,3vw,30px)/1.2 'Courier New',monospace;font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:6px}
+.player time.running{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.player time.urgent{color:#bc201d}
+.dark .player time.urgent{color:#ff8581}
+.game-controls{margin-top:14px}
+.board-panel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(90%,375px);background:var(--card);padding:clamp(14px,3vw,25px);text-align:center;box-shadow:0 6px 32px #27190855;border:1px solid var(--line);border-radius:12px}
+.board-panel h2{justify-content:center;font-size:clamp(21px,3vw,27px);letter-spacing:-.04em}
+#choose>div{display:flex;justify-content:center;gap:10px;margin-top:16px}
+#choose button{flex:1;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px;background:var(--bg)}
+#choose button:hover{border-color:var(--orange)}
+#choose svg{width:44px}
+#outcome[data-result=loss]{background:#aa2722;color:white;border-color:#811d19}
+#outcome[data-result=win]{background:#395c32;color:white}
+#outcome p{color:inherit;font-size:16px}
+#again{border-color:currentColor;min-height:40px;padding:7px 16px}
+#board{display:grid;grid-template-columns:repeat(8,1fr);border:4px solid #252220;background:#252220}
 #board button{aspect-ratio:1;min-width:0;background:#efd7b2;border-radius:0;position:relative;touch-action:manipulation}
 #board .shade{background:#b88762}
 #board .selected{background:#f4c430}

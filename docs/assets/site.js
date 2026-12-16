@@ -4,6 +4,7 @@ const language=document.documentElement.lang
 const translate=(...values)=>values[['de','en','es'].indexOf(language)]
 function theme(dark){
  document.documentElement.classList.toggle('dark',dark)
+ $('#wcb').classList.toggle('wcb-d',dark)
  $('#theme').setAttribute('aria-pressed',String(dark))
 }
 const system=matchMedia('(prefers-color-scheme:dark)')
@@ -13,6 +14,25 @@ const sync=()=>{
 }
 sync()
 system.onchange=sync
+// Never send local file paths or private editor addresses to the badge service.
+const badge=$('#wcb')
+if(['pablocuadra.net','www.pablocuadra.net','pacman-nica.github.io'].includes(location.hostname)){
+ const unavailable=translate('Kein Messwert','No result','Sin datos')
+ const observer=new MutationObserver(()=>{
+  const value=$('#wcb_g')
+  if(!value||value.textContent.includes('Measuring'))return
+  if(value.textContent==='No Result')value.textContent=unavailable
+  observer.disconnect()
+ })
+ observer.observe(badge,{childList:true,subtree:true})
+ const script=document.createElement('script')
+ script.src=badge.dataset.src
+ script.defer=true
+ script.onerror=()=>{observer.disconnect();badge.textContent='Website Carbon · '+unavailable}
+ document.head.append(script)
+}else{
+ badge.textContent=translate('Website Carbon · Nur online','Website Carbon · Online only','Website Carbon · Solo en línea')
+}
 $('#theme').onclick=()=>{
  const dark=!document.documentElement.classList.contains('dark')
  theme(dark)
@@ -34,9 +54,40 @@ if($('#clock')){
  const clock=()=>$('#clock').textContent=new Date().toLocaleTimeString('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'})+(language==='de'?' Uhr':'')
  clock();setInterval(clock,10000)
 }
-const activeTags=new Set()
 const picker=$('.tag-picker')
 if(picker){
+ const options=[...picker.querySelectorAll('[data-tag]')]
+ const active=new Set()
+ const setPressed=(button,on)=>button.setAttribute('aria-pressed',String(on))
+ const resetDraft=()=>options.forEach(b=>setPressed(b,active.has(b.dataset.tag)))
+ picker.ontoggle=resetDraft
+ options.forEach(b=>b.onclick=()=>setPressed(b,b.getAttribute('aria-pressed')!=='true'))
+ $('#clear-tags').onclick=()=>options.forEach(b=>setPressed(b,false))
+ function render(){
+  const chips=$('#selected-tags')
+  chips.replaceChildren()
+  for(const tag of active){
+   const chip=document.createElement('button')
+   chip.textContent=tag+' ×'
+   chip.setAttribute('aria-label',translate('Entfernen','Remove','Quitar')+' '+tag)
+   chip.onclick=()=>{active.delete(tag);render();$('#more').focus()}
+   chips.append(chip)
+  }
+  let count=0
+  document.querySelectorAll('.card').forEach(c=>{
+   const tags=JSON.parse(c.dataset.tags)
+   c.hidden=![...active].every(s=>tags.includes(s))
+   if(!c.hidden)count++
+  })
+  $('#matches').textContent=active.size?translate('Treffer','Results','Resultados')+' · '+count:''
+ }
+ $('#apply-tags').onclick=()=>{
+  active.clear()
+  for(const b of options)if(b.getAttribute('aria-pressed')==='true')active.add(b.dataset.tag)
+  render()
+  picker.open=false
+  $('#more').focus()
+ }
  document.addEventListener('click',event=>{
   if(!picker.contains(event.target))picker.open=false
  })
@@ -44,21 +95,6 @@ if(picker){
   if(event.key==='Escape'&&picker.open){picker.open=false;$('#more').focus()}
  })
 }
-document.querySelectorAll('[data-tag]').forEach(button=>button.onclick=()=>{
- const tag=button.dataset.tag
- if(!tag)activeTags.clear()
- else if(activeTags.has(tag))activeTags.delete(tag)
- else activeTags.add(tag)
- if(button.closest('#extra')){picker.open=false;$('#more').focus()}
- document.querySelectorAll('[data-tag]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag?activeTags.has(b.dataset.tag):!activeTags.size))
- let count=0
- document.querySelectorAll('.card').forEach(c=>{
-  const tags=JSON.parse(c.dataset.tags)
-  c.hidden=![...activeTags].every(s=>tags.includes(s))
-  if(!c.hidden)count++
- })
- $('#matches').textContent=activeTags.size?translate('Treffer','Results','Resultados')+' · '+count+' — '+[...activeTags].join(' + '):''
-})
 const contact=$('#contact')
 if(contact)contact.onsubmit=async event=>{
  event.preventDefault()
