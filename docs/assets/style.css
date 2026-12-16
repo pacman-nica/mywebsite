@@ -99,14 +99,23 @@ h3 .arrow{transform:rotate(-45deg);width:26px;height:26px}
 .filters [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:6%}
 .columns .card{display:block;margin-bottom:16px}
-footer{justify-content:space-between;flex-wrap:wrap;gap:15px;color:var(--soft);font-size:13px}
+footer{display:grid;grid-template-columns:1fr auto 1fr;gap:15px;color:var(--soft);font-size:13px}
 .signature{display:flex;align-items:center;gap:14px}
 .maker{width:44px;height:44px;justify-content:center}
 .maker svg{width:29px;height:29px}
-#wcb.carbonbadge{min-height:60px;max-width:100%;font-size:clamp(12px,3.8vw,15px)!important}
+.footer-links{display:flex;align-items:center;justify-self:end;gap:18px}
+#wcb.carbonbadge{display:grid;align-content:center;justify-items:center;min-height:60px;max-width:100%;font-size:clamp(12px,3.8vw,15px)!important}
 #wcb #wcb_a{gap:0}
 #wcb #wcb_a:hover{text-decoration:underline}
 .dark #wcb.wcb-d #wcb_a{color:#0e11a8}
+@media(max-width:980px){
+ footer{grid-template-columns:1fr auto}
+ #wcb{grid-column:1/-1;grid-row:2;justify-self:center}
+}
+@media(max-width:540px){
+ footer{grid-template-columns:1fr;justify-items:center}
+ .footer-links{justify-self:center}
+}
 .project-card p{max-width:76ch}
 .project-card>div{padding:clamp(20px,2.4vw,32px)}
 .privacy h2{font-size:clamp(23px,3vw,30px)}

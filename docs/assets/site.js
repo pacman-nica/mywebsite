@@ -101,7 +101,7 @@ if(contact)contact.onsubmit=async event=>{
  const send=contact.querySelector('button')
  if(!contact.hasAttribute('action')||send.disabled)return
  const notice=$('#delivery')
- const data=new FormData(contact)
+ const data=new URLSearchParams(new FormData(contact))
  send.disabled=true
  notice.classList.remove('error')
  notice.textContent=translate('Wird gesendet …','Sending …','Enviando …')
@@ -109,11 +109,11 @@ if(contact)contact.onsubmit=async event=>{
  const timer=setTimeout(()=>controller.abort(),20000)
  try{
   const response=await fetch(contact.action,{
-   method:'POST',headers:{Accept:'application/json'},body:data,signal:controller.signal
+   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:data,signal:controller.signal
   })
   if(!response.ok)throw Error('Submission failed')
   const result=await response.json()
-  if(result.ok===false||result.error||result.errors?.length)throw Error('Invalid submission')
+  if(result.ok!==true||result.status!=='sent')throw Error('Invalid submission')
   contact.reset()
   notice.textContent=translate('Vielen Dank für deine Nachricht! Ich melde mich so schnell wie ich kann.','Thank you for your message! I’ll get back to you as soon as I can.','¡Gracias por tu mensaje! Te responderé lo antes posible.')
  }catch{
