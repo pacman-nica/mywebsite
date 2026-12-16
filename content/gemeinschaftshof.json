@@ -2,39 +2,41 @@
   "type": "projects",
   "published": true,
   "featured": false,
+  "date": "2025-05-01",
+  "url": "",
   "title": [
-    "Unser Gemeinschaftshof",
+    "Unser Gemeinschaftshof - Test",
     "Our shared courtyard",
     "Nuestro patio comunitario"
   ],
   "description": [
-    "Mit ein paar Nachbarn mache ich aus einem zugewucherten Hof wieder einen Garten für alle.",
+    "Mit ein paar Nachbarn mache ich aus einem zugewucherten Hof wieder einen Garten für alle. - Test",
     "Together with my neighbours I’m turning an overgrown courtyard into a garden for everyone.",
     "Con algunos vecinos estoy convirtiendo un patio descuidado en un jardín para todos."
   ],
-  "tags": [
-    "Gartenarbeit",
-    "DIY",
-    "Freizeit"
+  "body": [
+    "Der Hof gehört allen im Haus. Lange hatte vor allem der Efeu etwas davon. Irgendwann haben ein paar Nachbarn und ich einfach angefangen.\n\nWir haben den Efeu entfernt, rund drei Kubikmeter frische Erde verteilt, Rasen gesät und neue Pflanzen gesetzt. Dazu kamen selbst gebaute Hochbeete und Paletten, die am Zaun als Pflanzenhalter dienen.\n\nIch organisiere die Arbeit mit und führe die Kasse für Erde und Werkzeug. Mähen und Gießen bleiben uns erhalten, aber inzwischen können alle den Hof wieder nutzen.\n\n- Test",
+    "The courtyard is shared by everyone in the building. For a long time, the ivy got the most out of it. Then a few neighbours and I got started.\n\nWe removed the ivy, spread about three cubic metres of fresh soil, sowed grass and added plants. We built raised beds and used pallets as planters on the fence.\n\nI help organise the work and manage our funds for tools and soil. There’s still mowing and watering to do, but everyone can use the space again.",
+    "El patio es de todos los vecinos, aunque durante mucho tiempo solo lo disfrutó la hiedra. Un día varios vecinos y yo nos pusimos manos a la obra.\n\nQuitamos la hiedra, repartimos unos tres metros cúbicos de tierra fértil, sembramos césped y plantamos. Construimos bancales elevados y usamos palés como maceteros en la cerca.\n\nAyudo a organizar el trabajo y llevo la caja para herramientas y tierra. Todavía toca regar y cortar el césped, pero todos podemos volver a usar el patio."
   ],
   "status": [
     "In Arbeit · seit Mai 2025",
     "In progress · since May 2025",
     "En marcha · desde mayo de 2025"
   ],
-  "images": [
-    "hof.webp",
-    "beete.webp",
-    "rasen.webp"
-  ],
   "alt": [
     "Unser Gemeinschaftshof und die neuen Holzbeete",
     "Our courtyard and the new wooden beds",
     "Nuestro patio y los nuevos bancales de madera"
   ],
-  "body": [
-    "Der Hof gehört allen im Haus. Lange hatte vor allem der Efeu etwas davon. Irgendwann haben ein paar Nachbarn und ich einfach angefangen.\n\nWir haben den Efeu entfernt, rund drei Kubikmeter frische Erde verteilt, Rasen gesät und neue Pflanzen gesetzt. Dazu kamen selbst gebaute Hochbeete und Paletten, die am Zaun als Pflanzenhalter dienen.\n\nIch organisiere die Arbeit mit und führe die Kasse für Erde und Werkzeug. Mähen und Gießen bleiben uns erhalten, aber inzwischen können alle den Hof wieder nutzen.",
-    "The courtyard is shared by everyone in the building. For a long time, the ivy got the most out of it. Then a few neighbours and I got started.\n\nWe removed the ivy, spread about three cubic metres of fresh soil, sowed grass and added plants. We built raised beds and used pallets as planters on the fence.\n\nI help organise the work and manage our funds for tools and soil. There’s still mowing and watering to do, but everyone can use the space again.",
-    "El patio es de todos los vecinos, aunque durante mucho tiempo solo lo disfrutó la hiedra. Un día varios vecinos y yo nos pusimos manos a la obra.\n\nQuitamos la hiedra, repartimos unos tres metros cúbicos de tierra fértil, sembramos césped y plantamos. Construimos bancales elevados y usamos palés como maceteros en la cerca.\n\nAyudo a organizar el trabajo y llevo la caja para herramientas y tierra. Todavía toca regar y cortar el césped, pero todos podemos volver a usar el patio."
+  "tags": [
+    "Gartenarbeit",
+    "DIY",
+    "Freizeit"
+  ],
+  "images": [
+    "hof.webp",
+    "beete.webp",
+    "rasen.webp"
   ]
 }
