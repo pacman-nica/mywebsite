@@ -1,2 +1,2 @@
-# awebsite
+# mywebsite
 My personal website
