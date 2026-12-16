@@ -2,7 +2,7 @@
   "type": "projects",
   "published": true,
   "featured": true,
-  "date": "2026-12-18",
+  "date": "2027-02-01",
   "url": "https://www.pabform.de/",
   "title": [
     "PabForm",
@@ -17,8 +17,8 @@
     "If a small plastic part breaks, do you have to replace the whole device? That’s the sort of question I want to help with while earning a little extra from my hobby.\n\nI design parts in Creo Parametric and print them layer by layer using FDM on my Bambu Lab P1S.\n\nI’m building the site with AI assistance so people can send requests. I can then assess feasibility and offer a quote."
   ],
   "status": [
-    "In Arbeit",
-    "In progress"
+    "Pausiert",
+    "On hold"
   ],
   "alt": [
     "Isometrische Zeichnung eines gedruckten Bauteils",
