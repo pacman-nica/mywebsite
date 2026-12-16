@@ -3370,7 +3370,7 @@ class Chess {
 const $=s=>document.querySelector(s)
 const t=(...a)=>a[['de','en','es'].indexOf(document.documentElement.lang)]
 let game,chosen,moves,remaining,start,timeout,over
-const points={p:1,b:3,n:3,r:5,q:9,k:0}
+const points={p:100,b:330,n:320,r:500,q:900,k:0}
 const names={
  q:t('Dame','Queen','Dama'),r:t('Turm','Rook','Torre'),
  b:t('Läufer','Bishop','Alfil'),n:t('Springer','Knight','Caballo'),
@@ -3435,20 +3435,70 @@ function draw(){
  $('#board').append(b)
  })
 }
+// Search on a copy. chess.js 1.4 uses 0x88 square indices internally.
+function bestReply(position,budget){
+ const probe=new Chess(position.fen())
+ const deadline=performance.now()+budget
+ const expired=Symbol()
+ let nodes=0
+ function evaluate(){
+  let score=0
+  for(let i=0;i<120;i++){
+   if(i&8){i+=7;continue}
+   const p=probe._board[i]
+   if(!p)continue
+   const x=i%16,y=Math.floor(i/16)
+   const rank=p.color==='w'?7-y:y
+   const center=7-Math.abs(x-3.5)-Math.abs(y-3.5)
+   let value=points[p.type]
+   if(p.type==='p')value+=rank*8+center*4
+   if(p.type==='n'||p.type==='b')value+=center*7+(rank>0?12:0)
+   if(p.type==='k')value+=rank===0&&(x===6||x===2)?40:-center*5
+   score+=p.color===probe.turn()?value:-value
+  }
+  return score
+ }
+ const priority=m=>(points[m.promotion]||0)+(m.captured?10*points[m.captured]-points[m.piece]:0)
+ function search(depth,alpha,beta,ply){
+  if((++nodes&63)===0&&performance.now()>deadline)throw expired
+  const check=probe.inCheck()
+  if(depth<=0&&!check)return evaluate()
+  const legal=probe._moves()
+  if(!legal.length)return check?ply-100000:0
+  if(depth<=0)return evaluate()
+  legal.sort((a,b)=>priority(b)-priority(a))
+  let best=-Infinity
+  for(const move of legal){
+   probe._makeMove(move)
+   const score=-search(depth-1,-beta,-alpha,ply+1)
+   probe._undoMove()
+   best=Math.max(score,best)
+   alpha=Math.max(alpha,score)
+   if(alpha>=beta)break
+  }
+  return best
+ }
+ const root=probe._moves()
+ let chosen=root[0]
+ for(let depth=1;depth<=4;depth++){
+  let best=-Infinity,next
+  try{
+   for(const move of root){
+    probe._makeMove(move)
+    const value=-search(depth-1,-Infinity,-best,1)
+    probe._undoMove()
+    if(value>best){best=value;next=move}
+   }
+  }catch(e){if(e===expired)break;throw e}
+  chosen=next
+  if(best>99000)break
+  root.unshift(...root.splice(root.indexOf(chosen),1))
+ }
+ const square=i=>'abcdefgh'[i%16]+(8-Math.floor(i/16))
+ return {from:square(chosen.from),to:square(chosen.to),promotion:chosen.promotion}
+}
 function bot(){
- if(over)return
- const options=game.moves({verbose:true})
- let best,score=-Infinity
- for(const m of options){
- let v=Math.random()*2+(points[m.captured]||0)+(m.san.includes('+')?1:0)+(m.san.includes('#')?100:0)
- if(Math.random()<.65){
- game.move(m)
- if(game.isAttacked(m.to,'w'))v-=points[m.piece]
- game.undo()
- }
- if(v>score){best=m;score=v}
- }
- play(Math.random()<.35?options[Math.floor(Math.random()*options.length)]:best)
+ if(!over)play(bestReply(game,Math.min(380,remaining.b/12)))
 }
 function tick(){
  if(over)return

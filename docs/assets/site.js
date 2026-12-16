@@ -30,11 +30,26 @@ if($('#clock')){
  const clock=()=>$('#clock').textContent=new Date().toLocaleTimeString('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'})+(language==='de'?' Uhr':'')
  clock();setInterval(clock,10000)
 }
+const activeTags=new Set()
+if($('#more'))$('#more').onclick=()=>{
+ $('#extra').hidden=!$('#extra').hidden
+ $('#more').setAttribute('aria-expanded',!$('#extra').hidden)
+}
 document.querySelectorAll('[data-tag]').forEach(button=>button.onclick=()=>{
  const tag=button.dataset.tag
- document.querySelectorAll('[data-tag]').forEach(b=>b.setAttribute('aria-pressed',b===button))
- document.querySelectorAll('.card').forEach(c=>c.hidden=!!tag&&!JSON.parse(c.dataset.tags).includes(tag))
+ if(!tag)activeTags.clear()
+ else if(activeTags.has(tag))activeTags.delete(tag)
+ else activeTags.add(tag)
+ document.querySelectorAll('[data-tag]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag?activeTags.has(b.dataset.tag):!activeTags.size))
+ let count=0
+ document.querySelectorAll('.card').forEach(c=>{
+  const tags=JSON.parse(c.dataset.tags)
+  c.hidden=![...activeTags].every(s=>tags.includes(s))
+  if(!c.hidden)count++
+ })
+ $('#matches').textContent=activeTags.size?translate('Treffer','Results','Resultados')+' · '+count+' — '+[...activeTags].join(' + '):''
 })
+if($('#contact:not([action])'))$('#contact').onsubmit=e=>e.preventDefault()
 const input=$('#dialog input')
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
 input.oninput=()=>{

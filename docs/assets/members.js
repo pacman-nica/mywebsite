@@ -79,7 +79,7 @@ function edit(id='',entry={}){
  const field=(title,value='',tag='input',props={})=>add(add(form,'label',title),tag,'',{value,...props})
  const slug=field('URL-Kürzel',id,'input',{required:true,pattern:'[a-z0-9-]{1,80}',readOnly:!!id})
  const type=field('Bereich','','select')
- for(const [key,name] of Object.entries({projects:'Projekt',posts:'Gedanke',ideas:'Inspiration'}))add(type,'option',name,{value:key,selected:key===entry.type})
+ for(const [key,name] of Object.entries({projects:'Projekt',posts:'Gedanke',ideas:'Inspiration',interests:'Interesse'}))add(type,'option',name,{value:key,selected:key===entry.type})
  const date=field('Datum',entry.date,'input',{type:'date'})
  const tags=field('Tags mit Komma',entry.tags?.join(', '))
  const url=field('Externer Link (https)',entry.url,'input',{type:'url'})

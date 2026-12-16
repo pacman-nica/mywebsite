@@ -17,7 +17,22 @@
 <header><div class="wrap"><a class="brand" href="../../en/"><img src="../../assets/pablo.webp" alt="">Pablo Cuadra</a>
 <nav id="nav"><a href="../../en/">Home</a><a href="../../en/projekte/">Projects</a><a href="../../en/ueber-mich/">About me</a><a href="../../en/kontakt/" aria-current="page">Contact</a></nav>
 <div class="tools"><button id="find" aria-label="Search"><svg aria-hidden="true" class="i search"><use href="#icon-search"/></svg></button><button id="theme" aria-label="Dark mode"><svg aria-hidden="true" class="i moon"><use href="#icon-moon"/></svg><svg aria-hidden="true" class="i sun"><use href="#icon-sun"/></svg></button>
-<details id="lang"><summary>EN <svg aria-hidden="true" class="i down"><use href="#icon-down"/></svg></summary><div><a lang="de" href="../../kontakt/">Deutsch</a><a lang="en" href="../../en/kontakt/">English</a><a lang="es" href="../../es/kontakt/">Español</a></div></details><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="i menu"><use href="#icon-menu"/></svg></button></div></div></header>
-<main id="main" class="wrap"><article><h1>Contact</h1><p>Have an idea, a question or just want to say hello? A good subject line gets you halfway there.</p><p>I haven’t listed a public email address yet.</p></article></main>
-<footer class="wrap"><span>© Pablo Cuadra · v2.0</span><span>Updated · 12/16/2026</span><a href="https://www.websitecarbon.com/">Website Carbon · untested ↗</a><button hidden id="account">Profile</button></footer>
+<details id="lang"><summary>EN <svg aria-hidden="true" class="i down"><use href="#icon-down"/></svg></summary><div><a lang="de" aria-label="Deutsch" href="../../kontakt/">DE</a><a lang="en" aria-label="English" href="../../en/kontakt/">EN</a><a lang="es" aria-label="Español" href="../../es/kontakt/">ES</a></div></details><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="i menu"><use href="#icon-menu"/></svg></button></div></div></header>
+<main id="main" class="wrap"><article><h1>Contact</h1>
+ <p>Have an idea, a question or just want to say hello? Drop me a line.</p>
+ <form id="contact" method="post" >
+ <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+ <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+ <label>Subject<input name="subject" required maxlength="160"></label>
+ <label>Message<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+ <p id="offline">Sending is not set up yet. Your entries stay in your browser.</p>
+ <button class="btn primary" disabled aria-describedby="offline">Send message<svg aria-hidden="true" class="i arrow"><use href="#icon-arrow"/></svg></button></form>
+ <p><a class="" href="../../en/datenschutz/">Privacy<svg aria-hidden="true" class="i arrow"><use href="#icon-arrow"/></svg></a></p>
+ </article></main>
+<footer class="wrap"><div class="signature"><a class="maker" target="_blank" rel="noopener noreferrer" href="https://makerworld.com/de/@pacoman/upload" aria-label="My 3D models on MakerWorld" title="MakerWorld">
+<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 11 27 0 50 9 73 0 100 11V89L73 100 50 91 27 100 0 89ZM27 4V37L50 46V13ZM73 4V37L96 46V13ZM5 50 27 59 50 50 27 41ZM50 50 73 59 95 50 73 41ZM4 54V87L27 96V63ZM50 54V87L73 96V63Z"/></svg></a>
+<span>© Pablo Cuadra · v2.2<br>Updated · 12/16/2026</span></div>
+<a href="../../en/datenschutz/">Privacy</a>
+<a class="carbon" target="_blank" rel="noopener noreferrer" href="https://www.websitecarbon.com/website/pacman-nica-github-io-mywebsite-kontakt/">Website Carbon · Contact page <strong>A+</strong> ↗</a>
+<button hidden id="account">Profile</button></footer>
 <dialog id="dialog"><form method="dialog"><button aria-label="Close">×</button></form><h2>Search</h2><input type="search" aria-label="Search" placeholder="Search this site" autofocus><div id="results"></div></dialog></body></html>
