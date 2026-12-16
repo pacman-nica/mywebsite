@@ -1,6 +1,6 @@
 // Deliberately keep the session in memory, isolated from public page scripts.
 const lang=document.documentElement.lang
-const t=(...values)=>values[['de','en','es'].indexOf(lang)]
+const t=(...values)=>values[['de','en'].indexOf(lang)]
 const panel=document.querySelector('#panel'), notice=document.querySelector('#notice')
 const endpoint=panel.dataset.endpoint
 let token='', me, busy=false
@@ -29,6 +29,7 @@ async function task(fn){
  try{await fn()}catch(error){
   if(error.message==='expired'){token='';login()}
   const errors={
+   photo:'Bitte wähle gültige JPG-, PNG- oder WebP-Dateien bis 15 MB. Maximal 40 Bilder pro Beitrag.',
    expired:t('Link oder Sitzung abgelaufen. Fordere einen neuen Link an.','Link or session expired. Request a new link.','Enlace o sesión caducados. Solicita otro enlace.'),
    denied:t('Zugriff gesperrt.','Access denied.','Acceso denegado.'),
    limit:t('Versandlimit erreicht. Versuche es später erneut.','Mail limit reached. Try later.','Límite alcanzado. Inténtalo más tarde.'),
@@ -119,6 +120,7 @@ async function users(){
  }
 }
 const types={projects:'Projekt',posts:'Gedanke',ideas:'Inspiration'}
+const titles=new Map(Object.entries(JSON.parse(panel.dataset.titles||'{}')))
 async function contents(){
  const list=await api('list')
  open('Inhalte')
@@ -126,10 +128,106 @@ async function contents(){
  button(panel,'+ Neuer Beitrag',()=>edit(),'btn primary')
  for(const id of list){
   const row=add(panel,'div','',{className:'record'})
-  add(row,'strong',({pabform:'PabForm',gemeinschaftshof:'Unser Gemeinschaftshof'})[id]||id)
+  add(row,'strong',titles.get(id)||id)
   button(row,'Bearbeiten →',async()=>edit(id,await api('read',{id})),'edit')
  }
 }
+const states=[
+ ['Geplant','Planned'],['In Arbeit','In progress'],['Pausiert','On hold'],
+ ['Erledigt','Completed'],['Archiviert','Archived']
+]
+const cleanTag=s=>s.normalize('NFKC').trim().replace(/\s+/g,' ')
+const tagKey=s=>cleanTag(s).toLowerCase().replace(/[\s‐‑–-]+/g,'')
+const known=new Map()
+function remember(tags){
+ for(const tag of tags)if(tagKey(tag)&&!known.has(tagKey(tag)))known.set(tagKey(tag),cleanTag(tag))
+}
+remember(JSON.parse(panel.dataset.tags||'[]'))
+function tagEditor(form,initial){
+ remember(initial)
+ const box=add(form,'div','',{className:'tag-editor'})
+ const selected=add(box,'div','',{className:'tag-picks'})
+ const input=field(box,'Tags','',{placeholder:'Tag suchen oder neu anlegen',maxLength:60,autocomplete:'off'})
+ const suggestions=add(box,'div','',{className:'tag-picks'})
+ const tags=new Map()
+ function push(s){
+  const k=tagKey(s)
+  if(k)tags.set(k,known.get(k)||cleanTag(s))
+ }
+ initial.forEach(push)
+ function accept(){
+  input.value.split(',').forEach(push)
+  input.value='';render()
+ }
+ function render(){
+  selected.replaceChildren();suggestions.replaceChildren()
+  for(const [k,v] of tags)button(selected,v+' ×',()=>{tags.delete(k);render();notice.textContent=''},'tag-choice picked')
+  const query=tagKey(input.value)
+  const choices=[...known].filter(([k])=>!tags.has(k)&&k.includes(query)).sort((a,b)=>a[1].localeCompare(b[1],'de'))
+  for(const [,v] of choices)button(suggestions,v,()=>{push(v);input.value='';render();notice.textContent=''},'tag-choice')
+  if(query&&!tags.has(query)&&!known.has(query))button(suggestions,'+ '+cleanTag(input.value),()=>{accept();notice.textContent=''},'tag-choice')
+ }
+ input.oninput=render
+ input.onkeydown=e=>{if(['Enter',','].includes(e.key)){e.preventDefault();accept()}}
+ render()
+ return ()=>{accept();return [...tags.values()]}
+}
+async function encodePhoto(file){
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>15000000)throw Error('photo')
+ const bitmap=await createImageBitmap(file)
+ try{
+  const canvas=document.createElement('canvas')
+  let scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height))
+  for(let n=0;n<6;n++){
+   canvas.width=Math.max(1,Math.round(bitmap.width*scale))
+   canvas.height=Math.max(1,Math.round(bitmap.height*scale))
+   canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height)
+   const result=canvas.toDataURL('image/webp',.84)
+   if(result.startsWith('data:image/webp;base64,')&&result.length<810000)return result
+   scale*=.78
+  }
+  throw Error('photo')
+ }finally{bitmap.close()}
+}
+function photos(form,p){
+ add(form,'h3','Bilder')
+ add(form,'p','JPG, PNG oder WebP · bis 15 MB pro Bild. Die Bilder werden vor dem Hochladen als WebP verkleinert.')
+ const list=add(form,'div')
+ const picker=field(form,'Bilder auswählen','',{type:'file',multiple:true,accept:'image/jpeg,image/png,image/webp'})
+ function row(name,src,labels,base64){
+  const card=add(list,'div','',{className:'photo-row'})
+  card.photo={name,base64}
+  add(card,'img','',{src,alt:''})
+  const fields=add(card,'div')
+  card.labels=['Bildbeschreibung (DE)','Beschreibung (EN, optional)'].map((text,i)=>field(fields,text,labels[i]||'',{required:i===0,maxLength:260,pattern:'.*\\S.*'}))
+  button(fields,'↑ Nach oben',()=>{if(card.previousElementSibling)list.insertBefore(card,card.previousElementSibling);notice.textContent=''},'edit')
+  button(fields,'Entfernen',()=>{card.remove();notice.textContent=''},'danger')
+ }
+ ;(p.images||[]).forEach((name,i)=>row(name,new URL(name,document.querySelector('link[rel=stylesheet]')?.href||new URL('assets/',location.href)).href,p.captions?.[i]||p.alt||[]))
+ picker.onchange=()=>task(async()=>{
+  const files=[...picker.files];picker.value=''
+  if(files.length+list.children.length>40)throw Error('photo')
+  for(const file of files){
+   const src=await encodePhoto(file).catch(()=>{throw Error('photo')})
+   row('',src,[],src.split(',')[1])
+  }
+  notice.textContent=''
+ })
+ return async()=>{
+  const images=[],captions=[]
+  for(const card of list.children){
+   const photo=card.photo
+   if(!photo.name){
+    notice.textContent='Bild '+(images.length+1)+' von '+list.children.length+' wird hochgeladen …'
+    photo.name=await api('upload',{data:photo.base64})
+    delete photo.base64
+   }
+   images.push(photo.name);captions.push(card.labels.map(el=>el.value.trim()))
+  }
+  return {images,captions,alt:captions[0]||[]}
+ }
+}
+
 function edit(id='',{entry:p={},sha}={}){
  open(id?'Beitrag bearbeiten':'Neuer Beitrag')
  button(panel,'← Inhalte',contents)
@@ -137,30 +235,42 @@ function edit(id='',{entry:p={},sha}={}){
  const slug=field(form,'URL-Kürzel',id,{required:true,readOnly:!!id,placeholder:'mein-projekt',pattern:'[a-z0-9][a-z0-9\\x2d]{0,79}'})
  const type=field(form,'Bereich','',{},'select')
  for(const [key,name] of Object.entries(types))add(type,'option',name,{value:key,selected:key===p.type})
- const date=field(form,'Datum',p.date,{type:'date'})
- const tags=field(form,'Tags, durch Kommas getrennt',p.tags?.join(', '))
+ const meta=add(form,'div','',{className:'project-meta'})
+ const status=field(meta,'Status','',{required:true},'select')
+ const previous=p.status?.[0]?.split(' · ')[0]
+ for(const [i,pair] of states.entries())add(status,'option',pair[0],{value:String(i),selected:pair[0]===previous})
+ const date=field(meta,'Erstellungsdatum des Projekts',p.date||'',{type:'date'})
+ type.onchange=()=>{
+  status.parentElement.hidden=type.value!=='projects'
+  date.parentElement.firstChild.data=type.value==='projects'?'Erstellungsdatum des Projekts':'Erstellungsdatum'
+  date.required=type.value==='projects'
+ }
+ type.onchange()
+ const readTags=tagEditor(form,p.tags||[])
  const url=field(form,'Externer Link',p.url,{type:'url',placeholder:'https://…'})
  const fields={}
- for(const [i,language] of ['Deutsch','English','Español'].entries()){
+ for(const [i,language] of ['Deutsch','English'].entries()){
   const box=add(form,'details','',{open:!i})
   add(box,'summary',language)
-  for(const [key,label] of Object.entries({title:'Titel',description:'Kurzbeschreibung',body:'Text',alt:'Bildbeschreibung',status:'Status'})){
+  for(const [key,label] of Object.entries({title:'Titel',description:'Kurzbeschreibung',body:'Text'})){
    const multi=['body','description'].includes(key)
    const el=field(box,label,p[key]?.[i],{required:key==='title'&&!i,rows:key==='body'?10:3},multi?'textarea':'input')
    el.oninvalid=()=>box.open=true
    ;(fields[key]??=[]).push(el)
   }
  }
- const images=field(form,'Bilder in gewünschter Reihenfolge, durch Kommas getrennt',p.images?.join(', '))
- add(form,'p','Verfügbar sind hof.webp, beete.webp, rasen.webp, pabform.svg, san-francisco.webp und pablo.webp.')
+ const readPhotos=photos(form,p)
  const featured=field(form,'Auf der Startseite hervorheben','',{type:'checkbox',checked:!!p.featured})
  add(form,'p','Alle Angaben werden im öffentlichen GitHub-Verlauf gespeichert. Die Website aktualisiert sich nach dem Build.')
- const split=input=>input.value.split(',').map(s=>s.trim()).filter(Boolean)
+
  submit(form,'Veröffentlichen',async()=>{
-  const entry={type:type.value,tags:split(tags),images:split(images),url:url.value,date:date.value,featured:featured.checked}
+  const entry={type:type.value,tags:readTags(),status:type.value==='projects'?states[status.value]:[],url:url.value,date:date.value,featured:featured.checked}
   for(const [k,v] of Object.entries(fields))entry[k]=v.map(el=>el.value.trim())
   if(!confirm('Beitrag jetzt öffentlich auf GitHub speichern?')){notice.textContent='';return}
+  Object.assign(entry,await readPhotos())
   await api('publish',{id:slug.value,entry,sha})
+  titles.set(slug.value,entry.title[0])
+  remember(entry.tags)
   done()
  })
  if(id)button(panel,'Beitrag löschen',async()=>{

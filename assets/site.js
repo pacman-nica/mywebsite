@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s)
 const {root,home}=document.body.dataset
 const language=document.documentElement.lang
-const translate=(...values)=>values[['de','en','es'].indexOf(language)]
+const translate=(...values)=>values[['de','en'].indexOf(language)]
 function theme(dark){
  document.documentElement.classList.toggle('dark',dark)
  $('#wcb').classList.toggle('wcb-d',dark)
@@ -14,25 +14,6 @@ const sync=()=>{
 }
 sync()
 system.onchange=sync
-// Never send local file paths or private editor addresses to the badge service.
-const badge=$('#wcb')
-if(['pablocuadra.net','www.pablocuadra.net','pacman-nica.github.io'].includes(location.hostname)){
- const unavailable=translate('Kein Messwert','No result','Sin datos')
- const observer=new MutationObserver(()=>{
-  const value=$('#wcb_g')
-  if(!value||value.textContent.includes('Measuring'))return
-  if(value.textContent==='No Result')value.textContent=unavailable
-  observer.disconnect()
- })
- observer.observe(badge,{childList:true,subtree:true})
- const script=document.createElement('script')
- script.src=badge.dataset.src
- script.defer=true
- script.onerror=()=>{observer.disconnect();badge.textContent='Website Carbon · '+unavailable}
- document.head.append(script)
-}else{
- badge.textContent=translate('Website Carbon · Nur online','Website Carbon · Online only','Website Carbon · Solo en línea')
-}
 $('#theme').onclick=()=>{
  const dark=!document.documentElement.classList.contains('dark')
  theme(dark)

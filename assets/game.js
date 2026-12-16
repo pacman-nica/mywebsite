@@ -1,7 +1,7 @@
 import {Chess} from './chess.js'
 
 const $=s=>document.querySelector(s)
-const t=(...a)=>a[['de','en','es'].indexOf(document.documentElement.lang)]
+const t=(...a)=>a[['de','en'].indexOf(document.documentElement.lang)]
 let game,chosen,moves,remaining,start,timeout,over,human,frame
 const points={p:100,b:330,n:320,r:500,q:900,k:0}
 const names={

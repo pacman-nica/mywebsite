@@ -6,28 +6,23 @@
   "url": "https://www.pabform.de/",
   "title": [
     "PabForm",
-    "",
     ""
   ],
   "description": [
     "Mit PabForm biete ich 3D-Modellierung und 3D-Druck an – vom Ersatzteil bis zur eigenen Idee.",
-    "With PabForm I offer 3D modelling and printing, from spare parts to original ideas.",
-    "Con PabForm ofrezco modelado e impresión 3D, desde repuestos hasta ideas originales."
+    "With PabForm I offer 3D modelling and printing, from spare parts to original ideas."
   ],
   "body": [
     "Ein kleines Kunststoffteil geht kaputt. Muss man deswegen gleich das ganze Gerät ersetzen? Genau bei solchen Fragen möchte ich mit PabForm helfen und mir mit meinem Hobby ein bisschen Taschengeld verdienen.\n\nIch entwerfe Bauteile in Creo Parametric und drucke sie auf meinem Bambu Lab P1S. Beim FDM-Druck entsteht das Teil Schicht für Schicht.\n\nDie Website baue ich mit Unterstützung von KI. Dort möchte ich Anfragen sammeln, die Machbarkeit prüfen und bei Bedarf ein Angebot machen.\n\n- Test",
-    "If a small plastic part breaks, do you have to replace the whole device? That’s the sort of question I want to help with while earning a little extra from my hobby.\n\nI design parts in Creo Parametric and print them layer by layer using FDM on my Bambu Lab P1S.\n\nI’m building the site with AI assistance so people can send requests. I can then assess feasibility and offer a quote.",
-    "Si se rompe una pieza de plástico, ¿hay que cambiar todo el aparato? Con PabForm quiero ayudar en casos así y ganar algo de dinero con mi afición.\n\nDiseño las piezas en Creo Parametric y las imprimo capa por capa en mi Bambu Lab P1S mediante FDM.\n\nEstoy creando la web con ayuda de IA para recibir solicitudes, evaluar la viabilidad y preparar presupuestos."
+    "If a small plastic part breaks, do you have to replace the whole device? That’s the sort of question I want to help with while earning a little extra from my hobby.\n\nI design parts in Creo Parametric and print them layer by layer using FDM on my Bambu Lab P1S.\n\nI’m building the site with AI assistance so people can send requests. I can then assess feasibility and offer a quote."
   ],
   "status": [
-    "In Arbeit · ab 2027",
-    "In progress · from 2027",
-    "En desarrollo · desde 2027"
+    "In Arbeit",
+    "In progress"
   ],
   "alt": [
     "Isometrische Zeichnung eines gedruckten Bauteils",
-    "Isometric drawing of a printed part",
-    "Dibujo isométrico de una pieza impresa"
+    "Isometric drawing of a printed part"
   ],
   "tags": [
     "3D-Druck",
@@ -38,5 +33,11 @@
   ],
   "images": [
     "pabform.svg"
+  ],
+  "captions": [
+    [
+      "Isometrische Zeichnung eines gedruckten Bauteils",
+      "Isometric drawing of a printed part"
+    ]
   ]
 }

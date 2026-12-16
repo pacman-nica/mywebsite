@@ -9,7 +9,7 @@ const endpoint=config.contactEndpoint||''
 if(endpoint&&!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint))throw Error('Google-Web-App-URL mit /exec erforderlich')
 
 const notices=JSON.parse(fs.readFileSync('privacy.json'))
-const languages=['de','en','es']
+const languages=['de','en']
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const folders={home:'',projects:'projekte',about:'ueber-mich',contact:'kontakt',posts:'gedanken',ideas:'inspirationen',interests:'interessen',game:'schach',privacy:'datenschutz'}
 const address=(lang,key)=>[lang==='de'?'':lang,folders[key]??key].filter(Boolean).join('/') + ((lang==='de'&&key==='home')?'':'/')
@@ -17,7 +17,7 @@ const write=(name,value)=>{fs.mkdirSync(path.dirname('docs/'+name),{recursive:tr
 const items=fs.readdirSync('content').filter(n=>/^[a-z0-9-]+\.json$/.test(n)).map(n=>({...JSON.parse(fs.readFileSync('content/'+n)),id:n.slice(0,-5)})).filter(p=>p.published===true).sort((a,b)=>(Number(b.type==='projects'&&!!b.featured)-Number(a.type==='projects'&&!!a.featured))||String(b.date||'').localeCompare(a.date||''))
 fs.rmSync('docs',{recursive:true,force:true})
 // Only ship shared files and media used by published entries.
-const files=new Set(['pablo.webp','favicon.png','san-francisco.webp','site.js','members.js','style.css',
+const files=new Set(['carbon.js','pablo.webp','favicon.png','san-francisco.webp','site.js','members.js','style.css',
  'manrope.woff2','caveat.woff2','manrope-license.txt','caveat-license.txt','chess.js-license.txt',
  ...items.flatMap(p=>p.images||[])])
 for(const name of files){
@@ -48,19 +48,20 @@ write('sitemap.xml',`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
 function build(lang,i){
  const t=(...a)=>a[i]||a[0],local=a=>Array.isArray(a)?t(...a):a||'', l=a=>esc(local(a))
  const labels={home:t('Start','Home','Inicio'),projects:t('Projekte','Projects','Proyectos'),about:t('Über mich','About me','Sobre mí'),contact:t('Kontakt','Contact','Contacto'),posts:t('Gedanken','Thoughts','Reflexiones'),ideas:t('Inspirationen','Inspiration','Inspiración'),game:t('Schach mit Pablo','Chess with Pablo','Ajedrez con Pablo')}
- const descriptions={home:t('Ich bin Pablo Cuadra. Hier teile ich meine Projekte, Gedanken und Erfahrungen aus Berlin.','I’m Pablo Cuadra. Here I share my projects, thoughts and experiences from Berlin.','Soy Pablo Cuadra. Aquí comparto mis proyectos, reflexiones y experiencias desde Berlín.'),projects:t('Was ich gerade baue und ausprobiere.','What I’m building and trying out.','Lo que estoy creando y probando.'),about:t('Von Managua über Marburg nach Berlin.','From Managua to Berlin via Marburg.','De Managua a Berlín pasando por Marburgo.'),contact:t('So erreichst du mich.','How to reach me.','Cómo contactarme.'),posts:t('Hier ist noch kein Text erschienen. Neue Beiträge kannst du per RSS abonnieren.','No posts yet. Subscribe via RSS for new ones.','Todavía no hay entradas. Suscríbete por RSS para recibirlas.'),ideas:t('Hier sammle ich demnächst Bücher, Werkzeuge und Ideen, die mich inspirieren.','Soon I’ll share books, tools and ideas that inspire me.','Pronto compartiré libros, herramientas e ideas que me inspiran.'),game:t('Fünf Minuten pro Seite gegen einen Schachcomputer.','Five minutes per side against a computer.','Cinco minutos por jugador contra la computadora.')}
+ const descriptions={home:t('Ich bin Pablo Cuadra. Hier teile ich meine Projekte, Gedanken und Erfahrungen aus Berlin.','I’m Pablo Cuadra. Here I share my projects, thoughts and experiences from Berlin.','Soy Pablo Cuadra. Aquí comparto mis proyectos, reflexiones y experiencias desde Berlín.'),projects:t('Was ich gerade baue und ausprobiere.','What I’m building and trying out.','Lo que estoy creando y probando.'),about:t('Von Managua über Marburg nach Berlin.','From Managua to Berlin via Marburg.','De Managua a Berlín pasando por Marburgo.'),contact:t('So erreichst du mich.','How to reach me.','Cómo contactarme.'),posts:t('Hier ist noch kein Text erschienen.','No posts yet.','Todavía no hay entradas.'),ideas:t('Hier sammle ich demnächst Bücher, Werkzeuge und Ideen, die mich inspirieren.','Soon I’ll share books, tools and ideas that inspire me.','Pronto compartiré libros, herramientas e ideas que me inspiran.'),game:t('Fünf Minuten pro Seite gegen einen Schachcomputer.','Five minutes per side against a computer.','Cinco minutos por jugador contra la computadora.')}
  const privacy=notices[lang]
+ const badge='<div id="wcb" class="carbonbadge"></div>'
  const account=t('Profil','Profile','Perfil')
  const prefix=lang==='de'?'../':'../../'
  write(address(lang,'profil')+'index.html',`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src https://api.websitecarbon.com https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>${account} · Pablo Cuadra</title><link rel="stylesheet" href="${prefix}assets/style.css?${version}">
-<script defer src="${prefix}assets/members.js?${version}"></script></head>
+<script defer src="${prefix}assets/members.js?${version}"></script><script defer src="${prefix}assets/carbon.js?${version}"></script></head>
 <body class="members"><main class="wrap"><a class="brand" href="../"><img src="${prefix}assets/pablo.webp" alt="">Pablo Cuadra</a>
-<div role="status" id="notice"></div><div id="panel" data-endpoint="${members}"></div>
-<aside><a href="../datenschutz/" rel="noopener" target="_blank">${privacy.title} ↗</a> · ${version}</aside></main></body></html>`)
+<div role="status" id="notice"></div><div id="panel" data-titles="${esc(JSON.stringify(Object.fromEntries(items.map(p=>[p.id,p.title[0]]))))}" data-tags="${esc(JSON.stringify([...new Set(items.flatMap(p=>p.tags||[]))]))}" data-endpoint="${members}"></div>
+<aside><a href="../datenschutz/" rel="noopener" target="_blank">${privacy.title} ↗</a> · ${version}</aside>${badge}</main></body></html>`)
  write(address(lang,'admin')+'index.html','<!doctype html><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../profil/"><a href="../profil/">'+account+'</a>')
  labels.privacy=privacy.title
  descriptions.privacy=privacy.intro
@@ -69,8 +70,6 @@ function build(lang,i){
  const group=k=>items.filter(p=>p.type===k)
  const hasPage=p=>p.type!=='interests'||!!(p.description?.some(Boolean)||p.body?.some(Boolean)||p.images?.length||p.url)
  const route=p=>folders[p.type]+'/'+p.id
- const feed=config.url+address(lang,'home')+'rss.xml'
- write(address(lang,'home')+'rss.xml',`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Pablo Cuadra · ${labels.posts}</title><link>${config.url+address(lang,'posts')}</link><description>${labels.posts}</description>${group('posts').map(p=>`<item><title>${l(p.title)}</title><link>${config.url+address(lang,route(p))}</link><description>${l(p.description)}</description>${p.date?`<pubDate>${new Date(p.date).toUTCString()}</pubDate>`:''}</item>`).join('')}</channel></rss>`)
  for(const k of [...Object.keys(labels).filter(k=>k!=='game'||config.chess),...items.filter(hasPage).map(route)])page(k)
  write(address(lang,'home')+'index.js','window.catalog='+JSON.stringify(index))
 function page(key){
@@ -81,9 +80,18 @@ function page(key){
  const title=item?l(item.title):labels[key],desc=item?l(item.description):descriptions[key]
  const icon=id=>`<svg aria-hidden="true" class="i ${id}"><use href="#icon-${id}"/></svg>`,arrow=icon('arrow')
  const link=(k,name=labels[k],cls='')=>`<a class="${cls}" href="${href(k)}">${name}${arrow}</a>`
- const art=(p,j=0)=>p.images?.[j]?`<img loading="lazy" src="${a+esc(p.images[j])}" alt="${l(p.alt)}">`:''
+ const art=(p,j=0,detail=false)=>{
+  if(!p.images?.[j])return ''
+  const caption=l(p.captions?.[j]||p.alt)
+  const img='<img loading="lazy" src="'+a+esc(p.images[j])+'" alt="'+caption+'">'
+  return detail?'<div class="project-photo">'+img+(caption?'<div class="image-note">'+caption+'</div>':'')+'</div>':img
+ }
  const tags=p=>`<div class="tags">${p.tags.map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>`
- const info=p=>`<small>${local(p.status)?'<b class="dot"></b> '+l(p.status):esc(p.date)}</small>`
+ const info=p=>{
+  const label=local(p.status)?'<b class="dot"></b> '+l(p.status):''
+  const date=p.date?'<time datetime="'+esc(p.date)+'">'+esc(p.date.split('-').reverse().join('.'))+'</time>':''
+  return '<small>'+[label,date].filter(Boolean).join(' · ')+'</small>'
+ }
  const card=p=>{
   const image=p.type==='projects'?'':art(p)
   return `<a class="card ${image?'illustrated':p.type==='projects'?'project-card':''}" href="${href(route(p))}" data-tags="${esc(JSON.stringify(p.tags))}">${image}<div>${info(p)}<h3>${l(p.title)} ${arrow}</h3><p>${l(p.description)}</p>${tags(p)}</div></a>`
@@ -102,10 +110,10 @@ function page(key){
  <svg class="sketch" viewBox="0 0 110 75" aria-hidden="true"><path d="M5 10c6 58 67 43 49 21S12 83 104 48m-20-4 20 4-11 17"/></svg><div class="spark">✳</div></div></section>
  <section>${heading('projects')}${group('projects').filter(p=>p.featured).map(card).join('')}</section>
  <div class="columns">${['posts','ideas'].map(k=>`<section><h2>${labels[k]}</h2>${collection(k)}${link(k)}</section>`).join('')}</div><section>${hobbies}</section>`
- else if(item)body=`<article>${section==='interests'?link('about',labels.about,'back'):link(section,labels[section],'back')}${info(item)}<h1>${title}</h1>${tags(item)}<p class="lead">${desc}</p>${art(item)}${l(item.body).split(/\n\n+/).map(s=>`<p>${s.replaceAll('\n','<br>')}</p>`).join('')}${item.images?.slice(1).map((_,j)=>art(item,j+1)).join('')||''}${/^https:\/\//.test(item.url)?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(item.url)}">${esc(new URL(item.url).hostname)} ↗</a>`:''}<div id="community" data-id="${item.id}"></div></article>`
+ else if(item)body=`<article>${section==='interests'?link('about',labels.about,'back'):link(section,labels[section],'back')}${info(item)}<h1>${title}</h1>${tags(item)}<p class="lead">${desc}</p>${art(item,0,true)}${l(item.body).split(/\n\n+/).map(s=>`<p>${s.replaceAll('\n','<br>')}</p>`).join('')}${item.images?.slice(1).map((_,j)=>art(item,j+1,true)).join('')||''}${/^https:\/\//.test(item.url)?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(item.url)}">${esc(new URL(item.url).hostname)} ↗</a>`:''}<div id="community" data-id="${item.id}"></div></article>`
  else if(['projects','posts','ideas'].includes(key)){
  const list=group(key)
- body=`<section class="page"><h1>${title}</h1>${!list.length||key==='projects'?`<p>${desc}</p>`:''}${key==='posts'?`<a href="${href('home')}rss.xml">RSS ↗</a>`:''}
+ body=`<section class="page"><h1>${title}</h1>${!list.length||key==='projects'?`<p>${desc}</p>`:''}
  ${filterBar(list)}${list.map(card).join('')}</section>`
  function filterBar(list){
   const tags=[...new Set(list.flatMap(p=>p.tags))].sort(new Intl.Collator(lang,{sensitivity:'base',numeric:true}).compare)
@@ -166,18 +174,18 @@ function page(key){
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · Pablo Cuadra</title><meta name="description" content="${desc}">
 <link rel="canonical" href="${url}"><meta property="og:url" content="${url}"><meta property="og:title" content="${title} · Pablo Cuadra"><meta property="og:description" content="${desc}"><meta property="og:image" content="${config.url}assets/${esc(pic)}">
-<link rel="alternate" type="application/rss+xml" href="${feed}"><link rel="icon" href="${a}favicon.png"><link rel="stylesheet" href="${a}style.css?${version}">
-<script src="${a}site.js?${version}" defer></script></head>
+<link rel="icon" href="${a}favicon.png"><link rel="stylesheet" href="${a}style.css?${version}">
+<script src="${a}site.js?${version}" defer></script><script defer src="${root}assets/carbon.js?${version}"></script></head>
 <body data-root="${root}" data-home="${href('home')}"><a class="skip" href="#main">${t('Zum Inhalt','Skip to content','Ir al contenido')}</a>
 ${symbols}<header><div class="wrap"><a class="brand" href="${href('home')}"><img src="${a}pablo.webp" alt="">Pablo Cuadra</a>
 <nav id="nav">${['home','projects','posts','ideas','about','contact'].map(k=>`<a href="${href(k)}"${section===k?' aria-current="page"':''}>${labels[k]}</a>`).join('')}</nav>
 <div class="tools"><button id="find" aria-label="${search}">${icon('search')}</button><button id="theme" aria-label="${t('Dunkelmodus','Dark mode','Modo oscuro')}">${icon('moon')}${icon('sun')}</button>
-<details id="lang"><summary>${lang.toUpperCase()} ${icon('down')}</summary><div>${languages.map((code,j)=>`<a lang="${code}" aria-label="${['Deutsch','English','Español'][j]}" href="${root+address(code,key)}">${code.toUpperCase()}</a>`).join('')}</div></details><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu')}</button></div></div></header>
+<details id="lang"><summary>${lang.toUpperCase()} ${icon('down')}</summary><div>${languages.map((code,j)=>`<a lang="${code}" aria-label="${['Deutsch','English'][j]}" href="${root+address(code,key)}">${code.toUpperCase()}</a>`).join('')}</div></details><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu')}</button></div></div></header>
 <main id="main" class="wrap">${config.chess&&['home','about','game'].includes(key)?fs.readFileSync('assets/pieces.svg','utf8'):''}${body}</main>
 <footer class="wrap"><div class="signature"><a class="maker" target="_blank" rel="noopener noreferrer" href="${esc(config.makerworld)}" aria-label="${t('Meine 3D-Modelle auf MakerWorld','My 3D models on MakerWorld','Mis modelos 3D en MakerWorld')}" title="MakerWorld">
 <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 11 27 0 50 9 73 0 100 11V89L73 100 50 91 27 100 0 89ZM27 4V37L50 46V13ZM73 4V37L96 46V13ZM5 50 27 59 50 50 27 41ZM50 50 73 59 95 50 73 41ZM4 54V87L27 96V63ZM50 54V87L73 96V63Z"/></svg></a>
 <span>© Pablo Cuadra · ${version}<br>${t('Aktualisiert','Updated','Actualizado')} · ${updated}</span></div>
-<div id="wcb" class="carbonbadge" data-src="https://unpkg.com/website-carbon-badges@1.1.3/b.min.js"></div>
+${badge}
 <div class="footer-links"><a href="${href('privacy')}">${labels.privacy}</a>
 <a id="account" href="${href('profil')}">${account}</a></div></footer>
 <dialog id="dialog"><form method="dialog"><button aria-label="${t('Schließen','Close','Cerrar')}">×</button></form><h2>${search}</h2><input type="search" aria-label="${search}" placeholder="${t('Suchbegriff eingeben','Search this site','Buscar en el sitio')}" autofocus><div id="results"></div></dialog></body></html>`)

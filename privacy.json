@@ -21,7 +21,7 @@
       ],
       [
         "Website Carbon",
-        "Für die CO₂-Schätzung lädt dein Browser ein Skript von unpkg.com. Es sendet die vollständige Seitenadresse an die Website-Carbon-API und speichert das Ergebnis lokal im Browser. Bei einem erneuten Besuch nach 24 Stunden wird es aktualisiert. Bei den Anfragen erhalten die Anbieter deine IP-Adresse."
+        "Für das CO₂-Badge fragt dein Browser bei Website Carbon den Messwert der Startseite ab. Der Dienst erhält dabei deine IP-Adresse. Ich speichere den Messwert lokal in deinem Browser und aktualisiere ihn nach 24 Stunden beim nächsten Besuch."
       ],
       [
         "Links zu anderen Websites",
@@ -61,7 +61,7 @@
       ],
       [
         "Website Carbon",
-        "For the CO₂ estimate your browser loads a script from unpkg.com. It sends the full page URL to the Website Carbon API and caches the result in local storage. It refreshes on a visit after 24 hours. The providers receive your IP address with these requests."
+        "Your browser requests the homepage estimate from Website Carbon, which receives your IP address. The result is cached in your browser and refreshed on your next visit after 24 hours."
       ],
       [
         "Links to other sites",
@@ -78,45 +78,5 @@
     ],
     "github": "GitHub privacy statement",
     "offline": "The contact form is currently disabled. Anything you type stays in your browser."
-  },
-  "es": {
-    "title": "Privacidad",
-    "intro": "Soy Pablo Cuadra. Aquí comparto mis proyectos y reflexiones. Puedes explorar la web sin registrarte. Tú decides si quieres escribirme.",
-    "sections": [
-      [
-        "Qué sé de ti",
-        "No uso servicios de análisis ni de publicidad en esta web. No creo perfiles de visitantes y no me interesa recopilar, vender ni compartir tus datos con fines publicitarios."
-      ],
-      [
-        "Alojamiento en GitHub Pages",
-        "GitHub Pages aloja esta web. Al visitarla, GitHub recibe tu dirección IP y la guarda por motivos de seguridad, incluso si no tienes cuenta en GitHub. GitHub puede tratar datos en Estados Unidos y en otros países."
-      ],
-      [
-        "En tu navegador",
-        "La búsqueda se realiza en tu navegador. No recibo tus términos de búsqueda. Si cambias entre el modo claro y el oscuro, el navegador guarda tu elección en el almacenamiento local. Puedes cambiarla en cualquier momento o eliminarla borrando los datos del sitio."
-      ],
-      [
-        "Si me escribes",
-        "Uso tu nombre, correo electrónico y mensaje únicamente para atender tu consulta y responderte. Conservo el mensaje solo el tiempo necesario para ello o el que exija la ley. No te añadiré a ninguna lista de correo."
-      ],
-      [
-        "Website Carbon",
-        "Para estimar el CO₂, tu navegador carga un script de unpkg.com. Envía la URL completa a la API de Website Carbon y guarda el resultado en el almacenamiento local. Lo actualiza en una visita después de 24 horas. Los proveedores reciben tu dirección IP en estas solicitudes."
-      ],
-      [
-        "Enlaces a otras webs",
-        "Los enlaces externos llevan a otros sitios como MakerWorld. Allí se aplican sus propios avisos de privacidad."
-      ],
-      [
-        "Tus derechos",
-        "Según las circunstancias, puedes solicitar el acceso, la rectificación, la supresión, la limitación o la portabilidad de tus datos y oponerte al tratamiento. También puedes presentar una reclamación ante una autoridad de protección de datos."
-      ],
-      [
-        "Perfil de invitado opcional",
-        "Google Apps Script usa tu correo para enviar un enlace de un solo uso válido durante 10 minutos. Una hoja privada de Google guarda tu correo, nombre, identificador, estado y hashes de sesión para el acceso y la administración hasta que elimines el perfil. La sesión dura una hora como máximo. Solo tú y el administrador podéis ver tu perfil. Elimínalo en Perfil o usa el formulario de contacto si estás bloqueado."
-      ]
-    ],
-    "github": "Declaración de privacidad de GitHub",
-    "offline": "El envío a través del formulario está desactivado por ahora. Lo que escribas permanece en tu navegador."
   }
 }
