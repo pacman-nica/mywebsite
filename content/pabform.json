@@ -39,5 +39,12 @@
       "Isometrische Zeichnung eines gedruckten Bauteils",
       "Isometric drawing of a printed part"
     ]
+  ],
+  "slug": "pabformtest123",
+  "redirects": [
+    {
+      "type": "projects",
+      "slug": "pabform"
+    }
   ]
 }
