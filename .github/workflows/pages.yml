@@ -1,0 +1,43 @@
+name: Website veröffentlichen
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Website bauen
+        env:
+          MEMBERS_URL: ${{ vars.MEMBERS_URL }}
+        run: |
+          node -e "if (!(process.env.MEMBERS_URL || require('./config.json').membersEndpoint)) throw Error('Profil-URL fehlt')"
+          node build.mjs
+          test -f docs/profil/index.html
+          test -f docs/CNAME
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

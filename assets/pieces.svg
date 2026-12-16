@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="stone" x1="20%" x2="95%" y1="0%" y2="35%">
+   <stop stop-color="#fff" stop-opacity=".14"/>
+   <stop offset=".76" stop-color="#fff" stop-opacity=".02"/>
+   <stop offset=".78" stop-opacity=".12"/>
+   <stop offset="1" stop-opacity=".19"/>
+  </linearGradient>
+  <path id="foot" d="M22 89Q22 78 30 77Q50 73 70 77Q78 78 78 89V92H22Z"/>
+  <path id="shape-p" d="M25 90Q25 79 34 74Q41 70 43 57H37Q32 51 42 47A12.6 12.6 0 1 1 58 47Q68 51 63 57H57Q59 70 66 74Q75 79 75 90Z"/>
+  <g id="shape-r">
+   <path d="M30 80L34 44Q28 43 28 37L26 23L36 21L38 30H43L44 20H56L57 30H62L64 21L74 23L72 37Q72 43 66 44L70 80Z"/>
+   <path d="M34 44Q50 42 66 44"/><use href="#foot"/>
+  </g>
+  <g id="shape-n">
+   <path d="M31 80Q34 66 47 58Q54 53 53 45Q48 53 37 53L32 60Q28 64 18 58Q14 55 18 49L28 34Q30 25 36 22L39 13Q41 10 48 19Q72 22 77 44Q81 56 73 80Z"/>
+   <path d="M36 34Q40 26 44 29Q45 33 36 34" fill="#353536" stroke="none"/>
+   <use href="#foot"/>
+  </g>
+  <g id="shape-b">
+   <path d="M35 79Q18 59 34 35L44 23A7 7 0 1 1 56 22Q46 40 46 53H54Q54 39 60 27Q82 51 65 79Z"/>
+   <use href="#foot"/>
+  </g>
+  <g id="shape-q">
+   <path d="M30 79L17 44A8 8 0 1 1 23 41L35 53L33 27A8 8 0 1 1 39 26L50 49L61 26A8 8 0 1 1 67 27L65 53L77 41A8 8 0 1 1 83 44L70 79Z"/>
+   <use href="#foot"/>
+  </g>
+  <g id="shape-k">
+   <path fill-rule="evenodd" d="M31 80Q6 60 14 43Q21 27 44 36V26H38V17H44V10H56V17H62V26H56V36Q79 27 86 43Q94 60 69 80ZM42 61V47Q31 40 29 50Q28 54 38 62ZM58 61V47Q69 40 71 50Q72 54 62 62Z"/>
+   <use href="#foot"/>
+  </g>
+ </defs>
+</svg>

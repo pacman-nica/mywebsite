@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340">
+<defs>
+<pattern id="grid" width="48" height="28" patternUnits="userSpaceOnUse"><path d="M0 0L48 28M0 28L48 0" fill="none" stroke="#958467" opacity=".34"/></pattern>
+<pattern id="layers" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4" stroke="#692e16" opacity=".5"/></pattern>
+<g id="part" stroke="#442c1c" stroke-width="2.5" stroke-linejoin="round">
+<path fill="#b54a21" d="M183 134l137 79 137-79v89l-137 79-137-79Z"/>
+<path fill="#f07731" d="M183 134l137 79v89l-137-79Z"/>
+<path fill="url(#layers)" d="M183 134l137 79 137-79v89l-137 79-137-79Z"/>
+<path fill="#ff994d" d="M183 134l137-79 137 79-137 79Z"/>
+<ellipse cx="320" cy="134" rx="76" ry="44" fill="#943c1e"/>
+<path d="M244 134a76 44 0 0 0 152 0v-52H244Z" fill="#e36628"/>
+<path d="M244 134a76 44 0 0 0 152 0v-52H244Z" fill="url(#layers)"/>
+<ellipse cx="320" cy="82" rx="76" ry="44" fill="#ffa456"/>
+<ellipse cx="320" cy="82" rx="46" ry="27" fill="#763418"/>
+<path d="M320 55v54" stroke="#462f20"/>
+<g fill="#803418"><ellipse cx="222" cy="134" rx="12" ry="7"/><ellipse cx="418" cy="134" rx="12" ry="7"/><ellipse cx="320" cy="192" rx="12" ry="7"/></g>
+</g></defs>
+<rect width="640" height="340" fill="#f1e5cc"/><rect width="640" height="340" fill="url(#grid)"/>
+<path d="M183 223l137 79 210-55-151-86Z" fill="#674122" opacity=".23"/>
+<use href="#part"/>
+<g fill="none" stroke="#564d3e"><path d="M182 232l-46 27m175 48-45 26M148 245l136 79M148 238v14m136 65v14M465 134h64m-64 89h64m-14-96v103m-6-90 12-12m-12 101 12-12M260 50l-44-26h-80"/></g>
+<g font-family="monospace" font-size="15" fill="#483c2a"><text x="185" y="286" transform="rotate(30 185 286)">40</text><text x="522" y="184">22</text><text x="140" y="19">Ø 20</text></g></svg>

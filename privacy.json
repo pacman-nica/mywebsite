@@ -1,0 +1,122 @@
+{
+  "de": {
+    "title": "Datenschutz",
+    "intro": "Ich bin Pablo Cuadra. Hier teile ich meine Projekte und Gedanken. Du kannst dich in Ruhe umsehen, ohne dich anzumelden. Ob du mir schreibst, entscheidest du selbst.",
+    "sections": [
+      [
+        "Was ich über dich erfahre",
+        "Ich setze auf dieser Website keine Analyse- oder Werbedienste ein. Ich erstelle keine Besucherprofile und habe kein Interesse daran, deine Daten zu sammeln, zu verkaufen oder für Werbung weiterzugeben."
+      ],
+      [
+        "Hosting bei GitHub Pages",
+        "GitHub Pages liefert diese Website aus. Wenn du eine Seite aufrufst, erhält GitHub deine IP-Adresse und speichert sie aus Sicherheitsgründen. Das gilt auch ohne GitHub-Konto. GitHub kann Daten unter anderem in den USA verarbeiten."
+      ],
+      [
+        "In deinem Browser",
+        "Die Suche läuft in deinem Browser. Deine Suchbegriffe werden nicht an mich gesendet. Wenn du zwischen heller und dunkler Ansicht wechselst, merkt sich dein Browser deine Wahl im lokalen Speicher. Du kannst sie jederzeit ändern oder durch Löschen der Websitedaten entfernen."
+      ],
+      [
+        "Wenn du mir schreibst",
+        "Ich nutze deinen Namen, deine E-Mail-Adresse und den Inhalt deiner Nachricht nur, um deine Anfrage zu bearbeiten und dir zu antworten. Ich behalte die Nachricht nur so lange, wie es dafür nötig ist oder gesetzliche Pflichten es verlangen. Du kommst auf keine Mailingliste."
+      ],
+      [
+        "Website Carbon",
+        "Für die CO₂-Schätzung lädt dein Browser ein Skript von unpkg.com. Es sendet die vollständige Seitenadresse an die Website-Carbon-API und speichert das Ergebnis lokal im Browser. Bei einem erneuten Besuch nach 24 Stunden wird es aktualisiert. Bei den Anfragen erhalten die Anbieter deine IP-Adresse."
+      ],
+      [
+        "Links zu anderen Websites",
+        "Externe Links führen zu anderen Websites, etwa MakerWorld. Dort gelten die Datenschutzhinweise des jeweiligen Anbieters."
+      ],
+      [
+        "Deine Rechte",
+        "Je nach Situation kannst du Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung oder die Übertragung deiner Daten verlangen und der Verarbeitung widersprechen. Du kannst dich auch an eine Datenschutzaufsichtsbehörde wenden."
+      ],
+      [
+        "Freiwilliges Gastprofil",
+        "Zur Anmeldung verarbeitet Google Apps Script deine E-Mail-Adresse und versendet einen einmaligen Link (10 Minuten). Bis zur Löschung speichere ich deine E-Mail-Adresse, deinen Anzeigenamen, eine Kennung, Kontostatus und Sitzungsprüfwerte in einer privaten Google-Tabelle. Sie dienen nur der Anmeldung und Verwaltung. Die Sitzung gilt höchstens eine Stunde. Nur du und ich als Administrator können dein Profil sehen. Unter Profil kannst du es löschen. Bei einer Sperre nutze bitte das Kontaktformular."
+      ]
+    ],
+    "github": "Datenschutzerklärung von GitHub",
+    "offline": "Der Versand über das Kontaktformular ist derzeit deaktiviert. Was du dort eingibst, bleibt in deinem Browser."
+  },
+  "en": {
+    "title": "Privacy",
+    "intro": "I’m Pablo Cuadra. I share my projects and thoughts here. You can browse without an account. Whether you get in touch is up to you.",
+    "sections": [
+      [
+        "What I learn about you",
+        "I use no analytics or advertising services on this site. I don’t build visitor profiles and have no interest in collecting, selling or sharing your data for advertising."
+      ],
+      [
+        "Hosting on GitHub Pages",
+        "GitHub Pages serves this site. When you visit, GitHub receives your IP address and stores it for security purposes, even if you have no GitHub account. GitHub may process data in the United States and other countries."
+      ],
+      [
+        "In your browser",
+        "Search runs in your browser. Your search terms aren’t sent to me. When you switch between light and dark mode, your browser saves that choice in local storage. You can change it at any time or clear your site data to remove it."
+      ],
+      [
+        "If you contact me",
+        "I use your name, email and message only to handle your enquiry and reply to you. I keep messages only as long as needed for that purpose or required by law. I won’t add you to any mailing list."
+      ],
+      [
+        "Website Carbon",
+        "For the CO₂ estimate your browser loads a script from unpkg.com. It sends the full page URL to the Website Carbon API and caches the result in local storage. It refreshes on a visit after 24 hours. The providers receive your IP address with these requests."
+      ],
+      [
+        "Links to other sites",
+        "External links lead to other sites, such as MakerWorld. Their privacy policies apply there."
+      ],
+      [
+        "Your rights",
+        "Depending on the circumstances, you may request access, correction, erasure, restriction or portability of your data and object to processing. You can also lodge a complaint with a data protection authority."
+      ],
+      [
+        "Optional guest profile",
+        "Google Apps Script uses your email to send a single-use link valid for 10 minutes. A private Google sheet stores your email, display name, ID, account status and session hashes for login and management until deletion. Sessions last up to one hour. Only you and the administrator can view your profile. Delete it under Profile or use the contact form if blocked."
+      ]
+    ],
+    "github": "GitHub privacy statement",
+    "offline": "The contact form is currently disabled. Anything you type stays in your browser."
+  },
+  "es": {
+    "title": "Privacidad",
+    "intro": "Soy Pablo Cuadra. Aquí comparto mis proyectos y reflexiones. Puedes explorar la web sin registrarte. Tú decides si quieres escribirme.",
+    "sections": [
+      [
+        "Qué sé de ti",
+        "No uso servicios de análisis ni de publicidad en esta web. No creo perfiles de visitantes y no me interesa recopilar, vender ni compartir tus datos con fines publicitarios."
+      ],
+      [
+        "Alojamiento en GitHub Pages",
+        "GitHub Pages aloja esta web. Al visitarla, GitHub recibe tu dirección IP y la guarda por motivos de seguridad, incluso si no tienes cuenta en GitHub. GitHub puede tratar datos en Estados Unidos y en otros países."
+      ],
+      [
+        "En tu navegador",
+        "La búsqueda se realiza en tu navegador. No recibo tus términos de búsqueda. Si cambias entre el modo claro y el oscuro, el navegador guarda tu elección en el almacenamiento local. Puedes cambiarla en cualquier momento o eliminarla borrando los datos del sitio."
+      ],
+      [
+        "Si me escribes",
+        "Uso tu nombre, correo electrónico y mensaje únicamente para atender tu consulta y responderte. Conservo el mensaje solo el tiempo necesario para ello o el que exija la ley. No te añadiré a ninguna lista de correo."
+      ],
+      [
+        "Website Carbon",
+        "Para estimar el CO₂, tu navegador carga un script de unpkg.com. Envía la URL completa a la API de Website Carbon y guarda el resultado en el almacenamiento local. Lo actualiza en una visita después de 24 horas. Los proveedores reciben tu dirección IP en estas solicitudes."
+      ],
+      [
+        "Enlaces a otras webs",
+        "Los enlaces externos llevan a otros sitios como MakerWorld. Allí se aplican sus propios avisos de privacidad."
+      ],
+      [
+        "Tus derechos",
+        "Según las circunstancias, puedes solicitar el acceso, la rectificación, la supresión, la limitación o la portabilidad de tus datos y oponerte al tratamiento. También puedes presentar una reclamación ante una autoridad de protección de datos."
+      ],
+      [
+        "Perfil de invitado opcional",
+        "Google Apps Script usa tu correo para enviar un enlace de un solo uso válido durante 10 minutos. Una hoja privada de Google guarda tu correo, nombre, identificador, estado y hashes de sesión para el acceso y la administración hasta que elimines el perfil. La sesión dura una hora como máximo. Solo tú y el administrador podéis ver tu perfil. Elimínalo en Perfil o usa el formulario de contacto si estás bloqueado."
+      ]
+    ],
+    "github": "Declaración de privacidad de GitHub",
+    "offline": "El envío a través del formulario está desactivado por ahora. Lo que escribas permanece en tu navegador."
+  }
+}
