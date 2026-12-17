@@ -1,0 +1,45 @@
+{
+  "type": "projects",
+  "published": true,
+  "featured": false,
+  "date": "2026-12-10",
+  "url": "",
+  "title": [
+    "MBoxFinder – E-Mail-Archive neu entdecken",
+    "MBoxFinder – Rediscover Your Email Archives"
+  ],
+  "description": [
+    "Eine selbst entwickelte Windows-Anwendung zum Öffnen, Durchsuchen und Exportieren alter E-Mail-Archive im MBOX-Format. Schnell, übersichtlich und vollständig lokal – ohne die eigenen E-Mails in eine Cloud hochladen zu müssen.",
+    "A Windows desktop application I developed to open, search and export old email archives in MBOX format. Fast, intuitive and entirely local, without uploading personal emails to the cloud."
+  ],
+  "body": [
+    "Alles begann mit der Suche nach einer alten Rechnung. Ich hatte noch ein Gmail-Backup aus dem Jahr 2021, allerdings lagen sämtliche E-Mails in einer großen MBOX-Datei vor. Statt mich dauerhaft auf externe Programme zu verlassen, entschied ich mich, ein eigenes Tool dafür zu entwickeln.\n\nSo entstand MBoxFinder, eine Windows-Anwendung, mit der sich alte E-Mail-Archive öffnen, durchsuchen und übersichtlich darstellen lassen. Neben einer Volltextsuche bietet das Programm individuelle Suchfilter, eine E-Mail-Vorschau sowie die Möglichkeit, sogar innerhalb von PDF-Anhängen nach Informationen zu suchen.\n\nBesonders wichtig waren mir eine intuitive Bedienung, die Verarbeitung großer Archive und der Schutz persönlicher Daten. Die Anwendung kombiniert eine moderne HTML-Oberfläche mit Python und SQLite und läuft in einem eigenständigen Programmfenster. Eine besondere Funktion ist der Export vollständiger E-Mails als PDF, bei dem beispielsweise eine angehängte Rechnung direkt in das Dokument integriert wird. Die ursprünglichen E-Mail-Archive bleiben dabei unverändert.\n\nAus einem kleinen Werkzeug für den persönlichen Gebrauch ist inzwischen eine funktionsfähige Desktop-Anwendung entstanden. Mein nächstes Ziel ist es, MBoxFinder öffentlich anzubieten – mit einer kostenlosen Einstiegsversion, einer Pro-Version für einmalig 19,99 Euro sowie einer automatisierten Zahlungs- und Lizenzabwicklung.",
+    "It all started with a search for an old invoice. I still had a Gmail backup from 2021, but all my emails were stored in a large MBOX file. Rather than relying on third-party applications, I decided to develop my own tool.\n\nThat is how MBoxFinder came to life: a Windows application designed to open, search and browse old email archives. It combines full-text search, individual search filters and email previews with the ability to search for information inside PDF attachments.\n\nMy main priorities were ease of use, efficient handling of large archives and data privacy. The application combines a modern HTML interface with Python and SQLite, running in a dedicated desktop window. One particularly useful feature is the ability to export an entire email as a PDF, including attached documents such as invoices. The original email archives remain unchanged.\n\nWhat began as a small personal utility has evolved into a functional desktop application. My next goal is to make MBoxFinder publicly available, offering a free edition and a Pro edition for a one-time payment of €19.99, supported by automated payment processing and licensing. The current application interface is in German."
+  ],
+  "status": [
+    "In Arbeit",
+    "In progress"
+  ],
+  "alt": [
+    "MBoxFinder-Logo mit einem E-Mail-Dokument und einer Lupe auf blauem Hintergrund.",
+    "MBoxFinder logo featuring an email document and a magnifying glass against a blue background."
+  ],
+  "tags": [
+    "Software",
+    "KI",
+    "Website",
+    "Email",
+    "Mbox",
+    "Business",
+    "Datenmanagement"
+  ],
+  "images": [
+    "photo-1471b8bd-df50-4092-9878-8698103ffc65.webp"
+  ],
+  "captions": [
+    [
+      "MBoxFinder-Logo mit einem E-Mail-Dokument und einer Lupe auf blauem Hintergrund.",
+      "MBoxFinder logo featuring an email document and a magnifying glass against a blue background."
+    ]
+  ]
+}
