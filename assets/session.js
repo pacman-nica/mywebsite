@@ -1,10 +1,35 @@
 // A tab-scoped session. The server independently checks the inactivity limit on every action.
 const siteSession=(()=>{
  const endpoint=document.currentScript.dataset.endpoint
- const key='pc-session-v33', limit=30*60*1000
+ const key='pc-session-v33', limit=12*60*60*1000
  let session=null,timer,flush,lastSent=0
+ const de=document.documentElement.lang==='de'
+ const signOut=document.createElement('button')
+ signOut.type='button'
+ signOut.className='session-logout'
+ signOut.textContent=de?'Abmelden':'Sign out'
+ signOut.hidden=true
+ const panel=document.querySelector('#panel')
+ if(panel)document.querySelector('.brand').after(signOut)
+ else document.querySelector('#account')?.after(signOut)
+ signOut.onclick=async()=>{
+  if(panel?.inert)return
+  const token=current()
+  if(!token)return
+  if(panel?.querySelector('textarea')&&!confirm(de?'Abmelden und nicht gespeicherte Änderungen verwerfen?':'Sign out and discard unsaved changes?'))return
+  clear()
+  dispatchEvent(new Event('pc-logout'))
+  try{
+   const response=await fetch(endpoint,{method:'POST',body:JSON.stringify({action:'logout',token}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,signal:AbortSignal.timeout(15000)})
+   const result=await response.json()
+   if(!result.data&&result.error!=='expired')throw Error()
+  }catch{
+   if(!session)alert(de?'In diesem Tab abgemeldet. Die Abmeldung beim Server konnte nicht bestätigt werden.':'Signed out in this tab. The server could not confirm sign-out.')
+  }
+ }
  function clear(){
   session=null
+  signOut.hidden=true
   clearTimeout(timer);clearTimeout(flush)
   try{sessionStorage.removeItem(key)}catch{}
  }
@@ -16,6 +41,7 @@ const siteSession=(()=>{
   return session?.token||''
  }
  function persist(){
+  signOut.hidden=false
   try{sessionStorage.setItem(key,JSON.stringify(session))}catch{}
   clearTimeout(timer)
   timer=setTimeout(current,Math.max(1,session.last+limit-Date.now()+10))

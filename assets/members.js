@@ -24,10 +24,19 @@ async function task(fn){
  if(busy)return
  busy=true
  panel.inert=true
+ const logout=document.querySelector('.session-logout')
+ if(logout)logout.disabled=true
  notice.textContent=t('Einen Moment …','One moment …','Un momento …')
  try{await fn()}catch(error){
   if(error.message==='expired'){siteSession.clear();token='';me=null;login()}
   const errors={
+   busy:t('Der Server ist gerade beschäftigt. Bitte warte einige Sekunden und versuche es erneut.','The server is busy. Please try again in a few seconds.'),
+   mail:t('Google konnte den Anmeldelink nicht versenden. Bitte versuche es später erneut.','Google could not send the sign-in email. Please try later.'),
+   recent:t('Ein Link wurde gerade versendet. Prüfe deinen Posteingang und Spamordner. Nach einer Minute kannst du einen neuen Link anfordern.','A link was just sent. Check your inbox and spam folder. You can request another link after one minute.'),
+   service:t('Fehler im Google-Skript. Bitte später erneut versuchen.','Google script error. Please try again later.'),
+   timeout:t('Google hat nicht rechtzeitig geantwortet. Bei einer Anmeldung bitte zuerst das Postfach prüfen.','Google took too long to respond. If signing in, check your inbox first.'),
+   network:t('Verbindung zum Anmeldedienst unterbrochen. Bitte prüfe deine Verbindung und bei einer Anmeldung auch dein Postfach.','Connection to the sign-in service failed. Check your network and your inbox.'),
+   response:t('Unerwartete Antwort von Google. Bitte die Web-App-Bereitstellung prüfen.','Unexpected Google response. Please check the web app deployment.'),
    photo:'Bitte wähle gültige JPG-, PNG- oder WebP-Dateien bis 15 MB. Maximal 40 Bilder pro Beitrag.',
    expired:t('Link oder Sitzung abgelaufen. Fordere einen neuen Link an.','Link or session expired. Request a new link.','Enlace o sesión caducados. Solicita otro enlace.'),
    denied:t('Zugriff gesperrt.','Access denied.','Acceso denegado.'),
@@ -38,12 +47,12 @@ async function task(fn){
   }
   notice.textContent=errors[error.message]||t('Keine Bestätigung erhalten. Bitte prüfe deine Verbindung und den aktuellen Stand.','No confirmation. Check your connection and the current status.','Sin confirmación. Comprueba tu conexión y el estado actual.')
   notice.scrollIntoView({block:'center'})
- }finally{busy=false;panel.inert=false}
+ }finally{busy=false;panel.inert=false;if(logout)logout.disabled=false}
 }
 async function api(action,data={}){
- const res=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(35000),body:JSON.stringify({action,token,...data})})
- if(!res.ok)throw Error()
- const result=await res.json()
+ const res=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(35000),body:JSON.stringify({action,token,...data})}).catch(err=>{throw Error(err.name==='TimeoutError'?'timeout':'network')})
+ if(!res.ok)throw Error([429,503].includes(res.status)?'busy':'response')
+ const result=await res.json().catch(()=>{throw Error('response')})
  if(result.error||!result.data)throw Error(result.error)
  return result.data
 }
@@ -73,6 +82,7 @@ function login(){
  const form=add(panel,'form')
  const mail=field(form,t('E-Mail-Adresse','Email address','Correo electrónico'),'',{type:'email',required:true,autocomplete:'email',maxLength:200})
  submit(form,t('Anmeldelink senden','Send sign-in link','Enviar enlace'),async()=>{
+  notice.textContent=t('Anmeldelink wird angefordert …','Requesting sign-in link …')
   await api('link',{email:mail.value,lang})
   open(t('Postfach prüfen','Check your inbox','Revisa tu correo'))
   add(panel,'p',t('Der Link gilt einmalig für 10 Minuten. Prüfe auch den Spamordner.','The single-use link lasts 10 minutes. Check spam too.','El enlace de un solo uso dura 10 minutos. Revisa también el spam.'))
@@ -95,8 +105,7 @@ function profile(){
   me=await api('name',{name:name.value});profile()
   notice.textContent=t('Gespeichert.','Saved.','Guardado.')
  })
- add(panel,'p',t('Du bleibst in diesem Tab angemeldet. Nach 30 Minuten ohne Aktivität wirst du automatisch abgemeldet.','You stay signed in in this tab until 30 minutes of inactivity.','La sesión termina en una hora o al recargar.'))
- button(panel,t('Abmelden','Sign out','Salir'),async()=>{await api('logout');siteSession.clear();token='';me=null;login()})
+ add(panel,'p',t('Du bleibst in diesem Tab angemeldet, bis du ihn schließt, dich abmeldest oder 12 Stunden inaktiv bist.','You stay signed in until you close this tab, sign out, or are inactive for 12 hours.'))
  if(!me.admin)button(panel,t('Profil löschen','Delete profile','Eliminar perfil'),async()=>{
   if(confirm(t('Dein Profil endgültig löschen?','Permanently delete your profile?','¿Eliminar tu perfil definitivamente?'))){
    await api('deleteSelf');siteSession.clear();token='';me=null;login()
@@ -429,6 +438,10 @@ function done(path){
  button(panel,'← Inhalte',contents)
  add(panel,'a','Actions ↗',{href:'https://github.com/pacman-nica/mywebsite/actions',target:'_blank',rel:'noopener noreferrer'})
 }
+addEventListener('pc-logout',()=>{
+ token='';me=null;link='';login()
+ notice.textContent=t('Du bist abgemeldet.','You are signed out.')
+})
 addEventListener('pc-expired',()=>{
  token='';me=null;link='';login()
  notice.textContent=lang==='de'?'Deine Sitzung ist abgelaufen.':'Your session has expired.'

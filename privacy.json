@@ -33,7 +33,7 @@
       ],
       [
         "Freiwilliges Gastprofil",
-        "Zur Anmeldung verarbeitet Google Apps Script deine E-Mail-Adresse und versendet einen einmaligen Link (10 Minuten). Bis zur Löschung speichere ich deine E-Mail-Adresse, deinen Anzeigenamen, eine Kennung, Kontostatus und Sitzungsprüfwerte in einer privaten Google-Tabelle. Sie dienen nur der Anmeldung und Verwaltung. Der Browser speichert einen Sitzungsschlüssel im aktuellen Tab. Bei Nutzung der Website wird die Sitzung verlängert. Nach 30 Minuten Inaktivität endet sie automatisch. Nur du und ich als Administrator können dein Profil sehen. Unter Profil kannst du es löschen. Bei einer Sperre nutze bitte das Kontaktformular."
+        "Zur Anmeldung verarbeitet Google Apps Script deine E-Mail-Adresse und versendet einen einmaligen Link (10 Minuten). Bis zur Löschung speichere ich deine E-Mail-Adresse, deinen Anzeigenamen, eine Kennung, Kontostatus und Sitzungsprüfwerte in einer privaten Google-Tabelle. Sie dienen nur der Anmeldung und Verwaltung. Der Browser speichert einen Sitzungsschlüssel im aktuellen Tab. Bei Nutzung der Website wird die Sitzung verlängert. Nach 12 Stunden Inaktivität endet sie automatisch. Beim normalen Schließen des Tabs wird der lokale Schlüssel entfernt. Über „Abmelden“ kannst du die Sitzung auch auf dem Server beenden. Nur du und ich als Administrator können dein Profil sehen. Unter Profil kannst du es löschen. Bei einer Sperre nutze bitte das Kontaktformular."
       ]
     ],
     "github": "Datenschutzerklärung von GitHub",
@@ -73,7 +73,7 @@
       ],
       [
         "Optional guest profile",
-        "Google Apps Script uses your email to send a single-use link valid for 10 minutes. A private Google sheet stores your email, display name, ID, account status and session hashes for login and management until deletion. Your browser stores a session key in this tab. Using the site renews the session. It expires after 30 minutes of inactivity. Only you and the administrator can view your profile. Delete it under Profile or use the contact form if blocked."
+        "Google Apps Script uses your email to send a single-use link valid for 10 minutes. A private Google sheet stores your email, display name, ID, account status and session hashes for login and management until deletion. Your browser stores a session key in this tab. Using the site renews the session. It expires after 12 hours of inactivity. Closing the tab normally removes the local key. Sign out to end the session on the server as well. Only you and the administrator can view your profile. Delete it under Profile or use the contact form if blocked."
       ]
     ],
     "github": "GitHub privacy statement",

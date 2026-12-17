@@ -251,3 +251,8 @@ article small,.card small{flex-wrap:wrap}
 
 
 .block-preview p{white-space:pre-wrap}.block-preview img{display:block;width:100%;max-height:380px;object-fit:contain;margin:18px auto}.members button:disabled{opacity:.55;cursor:default}.members select{max-width:100%}.members details{min-width:0}
+
+.members .session-logout{float:right;margin:4px 0 0;padding:8px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.members #notice{clear:both}
+.footer-links{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:590px){.footer-links{justify-content:center}.members .session-logout{font-size:13px;padding:6px 9px}}
