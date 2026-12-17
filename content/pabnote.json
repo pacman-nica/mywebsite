@@ -6,15 +6,15 @@
   "url": "",
   "title": [
     "PabNote – Intelligenter Sprachrekorder",
-    ""
+    "PabNote – Smart Voice Recorder"
   ],
   "description": [
     "Ein selbst entwickeltes, tragbares Notizgerät, das Sprachaufnahmen speichert und mithilfe künstlicher Intelligenz in strukturierte, lesbare Notizen umwandelt.",
-    ""
+    "A portable note-taking device developed in-house that stores voice recordings and uses artificial intelligence to convert them into structured, readable notes."
   ],
   "body": [
     "[[Bild 1]]\n\nPabNote ist ein kompakter digitaler Sprachrekorder auf Basis des Waveshare ESP32-S3 ePaper 1.54 V2. Das Projekt verbindet eigene Firmware, ein energiesparendes Display, lokale Audiospeicherung und KI gestützte Textverarbeitung.\n\n[[Bild 2]]\n\nÜber zwei physische Tasten lassen sich Aufnahmen starten, speichern, verwalten und erneut aufrufen. Das Display zeigt Datum, Uhrzeit, Akkustand und verfügbaren Speicherplatz an. Aufnahmen werden auf einer microSD-Karte gespeichert.\n\nBeim Synchronisieren verbindet sich PabNote mit dem WLAN und übermittelt neue Aufnahmen über einen Cloudflare Worker an die OpenAI API. Die KI erkennt die gesprochene Sprache, entfernt Füllwörter und erstellt ausführliche, strukturierte Notizen. Deutsch und Spanisch bleiben in ihrer jeweiligen Sprache erhalten.\n\nDie fertigen Notizen können direkt auf dem Gerät gelesen oder über die lokale Weboberfläche geöffnet und kopiert werden. Jede Aufnahme erhält einen kurzen, aussagekräftigen Titel.\n\n[[Bild 3]]\n\nEin manueller Energiesparmodus schaltet WLAN und weitere Komponenten ab. Das ePaper zeigt dabei das PabNote Logo an.\n\nDas Projekt umfasst die Entwicklung der Arduino Firmware, die Integration der Audiohardware, die Weboberfläche und die Anbindung an die KI Verarbeitung.\n\n[[Bild 4]]",
-    ""
+    "PabNote is a compact digital voice recorder based on the Waveshare ESP32-S3 ePaper 1.54 V2. The project combines custom firmware, an energy-efficient display, local audio storage, and AI-powered text processing.\n\n[[Bild 2]]\n\nTwo physical buttons allow you to start, save, manage, and replay recordings. The display shows the date, time, battery level, and available storage space. Recordings are saved to a microSD card.\n\nDuring synchronization, PabNote connects to Wi-Fi and transmits new recordings to the OpenAI API via a Cloudflare Worker. The AI recognizes spoken language, removes filler words, and creates detailed, structured notes. German and Spanish are preserved in their respective languages.\n\nThe finished notes can be read directly on the device or opened and copied via the local web interface. Each recording is given a short, descriptive title.\n\n[[Bild 3]]\n\nA manual power-saving mode turns off Wi-Fi and other components. The e-paper displays the PabNote logo while in this mode.\n\nThe project includes the development of the Arduino firmware, the integration of the audio hardware, the web interface, and the connection to the AI processing.\n\n[[Bild 4]]"
   ],
   "status": [
     "Erledigt",
