@@ -1,0 +1,58 @@
+{
+  "type": "projects",
+  "published": true,
+  "featured": false,
+  "date": "2026-11-20",
+  "url": "",
+  "title": [
+    "PabNote – Intelligenter Sprachrekorder",
+    ""
+  ],
+  "description": [
+    "Ein selbst entwickeltes, tragbares Notizgerät, das Sprachaufnahmen speichert und mithilfe künstlicher Intelligenz in strukturierte, lesbare Notizen umwandelt.",
+    ""
+  ],
+  "body": [
+    "[[Bild 1]]\n\nPabNote ist ein kompakter digitaler Sprachrekorder auf Basis des Waveshare ESP32-S3 ePaper 1.54 V2. Das Projekt verbindet eigene Firmware, ein energiesparendes Display, lokale Audiospeicherung und KI gestützte Textverarbeitung.\n\n[[Bild 2]]\n\nÜber zwei physische Tasten lassen sich Aufnahmen starten, speichern, verwalten und erneut aufrufen. Das Display zeigt Datum, Uhrzeit, Akkustand und verfügbaren Speicherplatz an. Aufnahmen werden auf einer microSD-Karte gespeichert.\n\nBeim Synchronisieren verbindet sich PabNote mit dem WLAN und übermittelt neue Aufnahmen über einen Cloudflare Worker an die OpenAI API. Die KI erkennt die gesprochene Sprache, entfernt Füllwörter und erstellt ausführliche, strukturierte Notizen. Deutsch und Spanisch bleiben in ihrer jeweiligen Sprache erhalten.\n\nDie fertigen Notizen können direkt auf dem Gerät gelesen oder über die lokale Weboberfläche geöffnet und kopiert werden. Jede Aufnahme erhält einen kurzen, aussagekräftigen Titel.\n\n[[Bild 3]]\n\nEin manueller Energiesparmodus schaltet WLAN und weitere Komponenten ab. Das ePaper zeigt dabei das PabNote Logo an.\n\nDas Projekt umfasst die Entwicklung der Arduino Firmware, die Integration der Audiohardware, die Weboberfläche und die Anbindung an die KI Verarbeitung.\n\n[[Bild 4]]",
+    ""
+  ],
+  "status": [
+    "Erledigt",
+    "Completed"
+  ],
+  "alt": [
+    "PabNote als kompakter Sprachrekorder mit weißem Gehäuse, energiesparendem ePaper-Display und individuellem P-Logo.",
+    "PabNote is a compact voice recorder with a white casing, an energy-efficient e-paper display, and a distinctive P logo."
+  ],
+  "tags": [
+    "Elektronik",
+    "Software",
+    "ESP32",
+    "KI",
+    "Embedded Systems"
+  ],
+  "images": [
+    "photo-ac9fddcd-dcd9-473d-a8bd-306946708b97.webp",
+    "photo-f224c11d-7aa2-42e7-9cef-5101dce82533.webp",
+    "photo-01874a16-143c-41c9-9e24-f9f17a3fd0d9.webp",
+    "photo-6fbfa032-7338-4c73-95a4-1d6f4e8d79b5.webp"
+  ],
+  "captions": [
+    [
+      "PabNote als kompakter Sprachrekorder mit weißem Gehäuse, energiesparendem ePaper-Display und individuellem P-Logo.",
+      "PabNote is a compact voice recorder with a white casing, an energy-efficient e-paper display, and a distinctive P logo."
+    ],
+    [
+      "Startseite – zeigt Datum, Uhrzeit, Akkustand, WLAN und Speicherplatz.",
+      "Home Screen – displays the date, time, battery level, Wi-Fi, and storage space."
+    ],
+    [
+      "Transkribierte Notiz – zeigt beispielhaft eine strukturierte Projektnotiz auf dem Display.",
+      "Transcribed Note – shows an example of a structured project note on the display."
+    ],
+    [
+      "Weboberfläche – Screenshot mit Aufnahmeliste, Notiztext und Kopierfunktion.",
+      "Web Interface – Screenshot showing the recording list, note text, and copy function."
+    ]
+  ]
+}
