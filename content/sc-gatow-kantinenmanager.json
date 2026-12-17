@@ -1,0 +1,43 @@
+{
+  "type": "projects",
+  "published": true,
+  "featured": false,
+  "date": "2026-12-09",
+  "url": "",
+  "title": [
+    "SC Gatow – Kantinenmanager",
+    "SC Gatow – Cash register manager"
+  ],
+  "description": [
+    "Eine selbst entwickelte, offlinefähige Tablet-Anwendung zur Digitalisierung des Kantinenbetriebs des Berliner Fußballvereins SC Gatow. Von der Bestellaufnahme über die Serviceverwaltung bis hin zur Finanzübersicht.",
+    "A custom-built, offline-capable tablet application designed to digitise canteen operations at Berlin-based football club SC Gatow, covering everything from order management and service tracking to financial reporting."
+  ],
+  "body": [
+    "Die Idee zu diesem Projekt entstand aus einem alltäglichen Problem im Vereinsheim des SC Gatow: Bestellungen wurden bisher auf Zetteln festgehalten. Gerade bei mehreren gleichzeitig offenen Bestellungen und unterschiedlichen Zahlungszeitpunkten kann dabei schnell der Überblick verloren gehen. Deshalb habe ich eine digitale Lösung entwickelt, die den Arbeitsalltag in der Kantine vereinfachen soll.\n\nDer Kantinenmanager ist eine Progressive Web App (PWA), die speziell für die Bedienung auf Tablets ausgelegt ist und auch ohne Internetverbindung funktioniert. Die Anwendung verbindet Bestellaufnahme, Serviceverwaltung, Kundenkonten, Barzahlungen, Trinkgelder und Finanzberichte in einer zentralen Oberfläche. Produkte und Kategorien lassen sich individuell verwalten und über Excel importieren.\n\nBesonders wichtig war mir die Trennung zwischen Service- und Zahlungsstatus. Mitarbeiter können beispielsweise bereits ausgegebene Getränke einzeln abhaken, während das Essen noch vorbereitet wird. Ein konfigurierbares Ampelsystem zeigt außerdem, wie lange Kundenrechnungen bereits offen sind. Ein geschützter Admin-Modus und vollständige Datensicherungen ergänzen die Anwendung.\n\nDas Projekt befindet sich aktuell in Version 1.12 und wird schrittweise weiterentwickelt. Zukünftig möchte ich insbesondere die Datenbank für größere Bestellmengen optimieren und die automatische Cloud-Sicherung integrieren. Derzeit dient die Anwendung als Bestell- und Verwaltungsprototyp ohne zertifizierte TSE-Kassenanbindung.",
+    "The idea for this project came from an everyday problem at the SC Gatow clubhouse: orders were recorded on paper. Keeping track of multiple orders and different payment times can quickly become challenging. I therefore developed a digital solution designed to simplify the daily operations of the club's canteen.\n\nThe Kantinenmanager is a German-language Progressive Web App (PWA), designed specifically for tablets and capable of operating without an internet connection. It combines order management, service tracking, customer accounts, cash payments, tips and financial reporting in a single interface. Products and categories can be customised and imported using Excel.\n\nOne of my key design decisions was to separate service status from payment status. Staff can mark individual drinks as served while food is still being prepared. A configurable traffic-light system also highlights how long customer payments have been outstanding. A protected administrator mode and comprehensive data backup functionality complement the application.\n\nThe project is currently at version 1.12 and continues to evolve. Future improvements include optimising the database for larger transaction volumes and implementing automated cloud backups. The application currently serves as an order and operations management prototype without certified German fiscal security (TSE) integration."
+  ],
+  "status": [
+    "Erledigt",
+    "Completed"
+  ],
+  "alt": [
+    "Symbolisches Bild  des Tools(KI-generiert)",
+    "Symbolic image of the tool (AI-generated)"
+  ],
+  "tags": [
+    "Business",
+    "Datenmanagement",
+    "Software",
+    "KI",
+    "Digitalisierung"
+  ],
+  "images": [
+    "photo-4d7761b4-8e37-4d04-85e6-b56bcf3130e0.webp"
+  ],
+  "captions": [
+    [
+      "Symbolisches Bild  des Tools(KI-generiert)",
+      "Symbolic image of the tool (AI-generated)"
+    ]
+  ]
+}
